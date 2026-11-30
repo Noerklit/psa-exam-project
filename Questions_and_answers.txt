@@ -24,11 +24,25 @@ We have mutated our parser via MutMut, however it has mutated each funuction als
 	and therefore not the whole system, but instead just a function of the SUT, this being "parser"
 	Do you have any advice for us, maybe on how other groups have done it?
 
-
--------------- 27/11-2026 -------------------
-Is it alright to have the grammar for the specific language/parser be made using AI, or is this something we should do by hand
-or using a library from the fuzzing book?
 ---------------- 19/11-2026 ----------------------------
 How do we measure 
 What is meant by "The goal is to assess whether mutation-based fitness leads to higher coverage, a higher mutation score on mutants not used for guidance, or more 
 bug-revealing inputs, compared to coverage-guided fuzzing."
+
+
+-------------- 26/11-2026 -------------------
+Currently we have a system that can do the following:
+- Based on a grammar, we can generate valid seeds for the parser in our SUT (javascript parser written in python)
+- We can run mutmut on our SUT to generate a huge file containing mutants for the functions in the parser.
+- We have a GreyBoxFuzzer that runs the seeds through the original parser and tracks what coverage they result in
+  using the FunctionCoverageRunner class
+-- (Should probably go through this one more time, cause this was done a long time ago)
+- We have defined a MutationGuidedGreyBoxFuzzer that uses MutationGuidedRunner that 
+	takes the Seeds and guides the scheduling of the seed based on mutants killed and tracks how many mutants are killed during the process.
+
+Questions:
+- Is it alright to have the grammar for the specific language/parser be made using AI, or is this something we should do by hand
+  or using a library from the fuzzing book?
+- Should all initial seeds generated be valid inputs for the parser?
+- We are both quite confused on how we should approach optimization, in terms of choosing mutants, as we are now 
+	encountering an issue of runs taking very long, since the parser is much bigger and we have many more mutants.

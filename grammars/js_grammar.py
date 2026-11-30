@@ -77,7 +77,8 @@ JS_GRAMMAR = {
 
     "<func_decl>": ["function <ident>(<params>) <func_body>"],
     "<func_body>": ["{\n<stmts>\n}", "{\n<stmts>\nreturn <expr>;\n}", "{\nreturn;\n}"],
-    "<params>": ["", "<ident>", "<ident>, <params>"],
+    "<params>":    ["", "<paramlist>"],
+    "<paramlist>": ["<ident>", "<ident>, <paramlist>"],
 
     # ---------- Expressions ----------
     "<expr>": [
@@ -86,7 +87,7 @@ JS_GRAMMAR = {
         "<expr> <binop> <expr>",
         "<unop> <expr>",
         "<expr> ? <expr> : <expr>",
-        "<ident> <assignop> <expr>",
+        "(<ident> <assignop> <expr>)",
         "<ident><incdec>",
         "<incdec><ident>",
         "(<expr>, <expr>)",
@@ -112,7 +113,8 @@ JS_GRAMMAR = {
     "<primary_nofunc>": ["<ident>", "this", "(<expr>)", "<string>", "<array_lit>"],
     "<call>": ["<ident>(<args>)", "<member>(<args>)", "(<func_expr>)(<args>)"],
     "<new_expr>": ["new <ident>(<args>)", "new <ident>"],
-    "<args>": ["", "<expr>", "<expr>, <args>"],
+    "<args>":      ["", "<arglist>"],
+    "<arglist>":   ["<expr>", "<expr>, <arglist>"],
 
     "<array_lit>": ["[]", "[<elements>]", "[<elements>,]", "[,<elements>]"],
     "<elements>": ["<expr>", "<expr>, <elements>"],

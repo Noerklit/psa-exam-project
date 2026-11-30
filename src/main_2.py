@@ -1,17 +1,18 @@
 import random
 import sys
-from pathlib import Path # For reading seeds and getting the fuzzed file
+from pathlib import Path # For reading seeds and getting the mutated file
 
-    # This is for locating the fuzzed file
-PROJECT_ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(PROJECT_ROOT / "mutants"))     # must come BEFORE the import below
-MUTANTS_DIR = PROJECT_ROOT / "mutants"
+# # This is for locating the mutated file
+# PROJECT_ROOT = Path(__file__).resolve().parent.parent
+# sys.path.insert(0, str(PROJECT_ROOT / "mutants"))     # must come BEFORE the import below
+# MUTANTS_DIR = PROJECT_ROOT / "mutants"
 
-import toml_sut as tomllib   # resolves to YOUR local ./tomllib when run from the project root
+import mutants.jsparser_sut as mutmut_jsparser_lib
+import jsparser_sut as original_jsparser_lib
 
 # Check if the correct Mutmut directory is located!
-if "mutants" not in str(tomllib.__file__):
-    raise SystemExit("The imported parser is not the mutmut copy: " + str(tomllib.__file__))
+if "mutants" not in str(mutmut_jsparser_lib.__file__):
+    raise SystemExit("The imported parser is not the mutmut copy: " + str(mutmut_jsparser_lib.__file__))
 
 # Fuzzingbook imports
 from fuzzingbook.GreyboxFuzzer import Mutator, PowerSchedule, GreyboxFuzzer, GreyboxFuzzer_MutationGuided, MutantSchedule
@@ -29,8 +30,8 @@ from src.mutant_key_loader import load_mutant_keys
 
 def sut(inp: str):
     try:
-        return tomllib.loads(inp)
-    except tomllib.TOMLDecodeError:   # invalid TOML is expected, not a bug
+        return original_jsparser_lib.parse(inp)
+    except original_jsparser_lib.JsSyntaxError:
         return None
 
 
@@ -47,17 +48,20 @@ signal.signal(signal.SIGALRM, _timeout_handler)
 
 
 def behaviour(mutant_name, inp: str):
-    """Runs tomllib.loads(inp) with the given mutant switched on (None = original program).
+    """Runs the .parse(inp) on the SUT, with the given mutant switched on (None = original program).
     Returns a tuple that has the status and output"""
     if mutant_name is None:
         os.environ.pop("MUTANT_UNDER_TEST", None)
     else:
-        os.environ["MUTANT_UNDER_TEST"] = mutant_name
+        # Since we now import the module, instead of doing a hacky fix and putting it in the system path
+        # the module name is now mutants.jsparser_sut, so we add the mutants. prefix to make them match now
+        os.environ["MUTANT_UNDER_TEST"] = "mutants." + mutant_name
 
+    # print("MUTANT_UNDER_TEST =", os.environ.get("MUTANT_UNDER_TEST"))
     signal.setitimer(signal.ITIMER_REAL, TIME_LIMIT)
     try:
-        return ("OK", repr(tomllib.loads(inp))) 
-    except tomllib.TOMLDecodeError as e:
+        return ("OK", repr(mutmut_jsparser_lib.parse(inp))) 
+    except mutmut_jsparser_lib.JsSyntaxError as e:
         return ("INVALID", str(e))  # Error message includes line and column, to detect mutants in error messages
     except _Timeout:
         return ("TIMEOUT",)
@@ -82,11 +86,11 @@ SEEDS = load_seeds("fuzzing_seeds/")
 
 def testMutation():
     """FOR TESTING OF MUTATIONS!"""
-    print("Using        :", tomllib.__file__)
-    test_input = "a = [1, 2]"
+    print("Using        :", mutmut_jsparser_lib.__file__)
+    test_input = "var a = [1, 2];"
     print("original      :", behaviour(None, test_input))
-    print("mutant 31    :", behaviour("toml_sut._parser.x_parse_array__mutmut_31", test_input))
-    print("runner result:", MutationGuidedRunner(behaviour, names).run(test_input))
+    print("mutant    :", behaviour("jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseArrayInitialiser__mutmut_2", test_input))
+    #print("runner result:", MutationGuidedRunner(behaviour, names).run(test_input))
 
 
 if __name__ == "__main__":
@@ -124,10 +128,10 @@ if __name__ == "__main__":
             print("Input:", repr(inp))
             print("Outcome:", outcome)
 
-    #---------------------------------------------------------------------------------------------
+    # ---------------------------------------------------------------------------------------------
     # Mutation guided fuzzer
 
-    names = load_mutant_keys(MUTANTS_DIR / "toml_sut" / "_parser.py.meta")
+    names = load_mutant_keys(Path(mutmut_jsparser_lib.__file__).resolve().parent)
     # Manual names, used for testing
     #names = ["toml_sut._parser.x_loads__mutmut_90", "toml_sut._parser.x_loads__mutmut_106", "toml_sut._parser.x_loads__mutmut_40", "toml_sut._parser.x\u01c1NestedDict\u01c1append_nest_to_list__mutmut_8", "toml_sut._parser.x_skip_comments_and_array_ws__mutmut_10", "toml_sut._parser.x_key_value_rule__mutmut_6", "toml_sut._parser.x_parse_key_value_pair__mutmut_20", "toml_sut._parser.x_parse_key_value_pair__mutmut_30"]
 
@@ -141,7 +145,7 @@ if __name__ == "__main__":
 
     fuzzer_2 = GreyboxFuzzer_MutationGuided(SEEDS, Mutator(), MutantSchedule())
     runner_2 = MutationGuidedRunner(behaviour, names)
-    outcomes_2 = fuzzer_2.runs(runner_2, trials=50)
+    outcomes_2 = fuzzer_2.runs(runner_2, trials=3)
 
     print("Total generated inputs :", len(fuzzer_2.inputs))
     print("Population size  :", len(fuzzer_2.population))

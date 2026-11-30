@@ -468,7 +468,7 @@ class MutationGuidedRunner(Runner):
             if self.behaviour(name, inp) != original:
                 killed.add(name)
 
-        # Same meaning as in the coverage fuzzer: invalid TOML is expected (PASS),
+        # Same meaning as in the coverage fuzzer: invalid JS is expected (PASS),
         # only an unexpected crash of the original program counts as FAIL.
         if original[0] == "CRASH":
             outcome = self.FAIL

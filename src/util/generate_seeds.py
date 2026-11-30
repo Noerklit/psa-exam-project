@@ -5,6 +5,7 @@ from pathlib import Path # For reading seeds.
 from fuzzingbook.Grammars import is_valid_grammar
 from fuzzingbook.GrammarFuzzer import GrammarFuzzer
 from grammars.js_grammar import JS_GRAMMAR
+from jsparser_sut.parser import parse, JsSyntaxError
 
 def gen_initial_seeds(out_dir: str, num_seeds: int, grammar: dict[str, Any] | None, min_nonterminals: int, max_nonterminals: int):
   """Generates initial seeds based on a grammar
@@ -36,10 +37,16 @@ def gen_initial_seeds(out_dir: str, num_seeds: int, grammar: dict[str, Any] | No
   fuzzer = GrammarFuzzer(grammar=grammar, min_nonterminals=min_nonterminals, max_nonterminals=max_nonterminals)
   
   # Seeds is a set to ensure we don't generate duplicate seeds
-  seeds, tried = set(), 0
+  seeds, tried, rejected = set(), 0, 0
   while len(seeds) < num_seeds and tried < 5000:
     tried += 1
     string = fuzzer.fuzz()
+    try:
+      parse(string)
+    except JsSyntaxError:
+      rejected += 1
+      continue
+    
     # I am unsure of if we want an extra check here for the string generated, in terms of whether it is actually
     # valid as input. But I would assume we just want to generate it based on the grammar and that is enough
     seeds.add(string)

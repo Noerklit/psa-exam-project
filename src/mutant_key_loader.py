@@ -4,7 +4,7 @@ from pathlib import Path
 import random
 
 
-def load_mutant_keys(path):
+def load_mutant_keys(path: Path):
     """
     Return a list of mutant names (strings) found in mutmut .meta file(s), that can be used for setting specific mutants later on.
 
@@ -12,7 +12,6 @@ def load_mutant_keys(path):
         * a single .meta file
         * a folder (searched recursively for *.meta files)
     """
-    path = Path(path)
 
     if path.is_file():
         meta_files = [path]

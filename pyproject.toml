@@ -22,7 +22,7 @@ pythonpath = ["."]
 [tool.mutmut]
 source_paths = ["jsparser_sut"]
 pytest_add_cli_args_test_selection = ["tests/"]
-do_not_mutate = ["jsparser_sut/pyjsparserdata.py", "jsparser_sut/std_nodes.py"]
+do_not_mutate = ["jsparser_sut/pyjsparserdata.py", "jsparser_sut/std_nodes.py", "jsparser_sut/__init__.py"]
 
 [tool.uv.sources]
 pyan = { git = "https://github.com/uds-se/pyan" }
