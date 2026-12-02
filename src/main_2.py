@@ -88,6 +88,22 @@ def testMutation():
     print("original      :", behaviour(None, test_input))
     print("mutant    :", behaviour("jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseArrayInitialiser__mutmut_2", test_input))
     #print("runner result:", MutationGuidedRunner(behaviour, names).run(test_input))
+    
+    
+def collect_coverage(inputs: list[str], fn) -> set[tuple[str, int]]:
+    """Collects the set of completed (function, line) locations for given inputs"""
+    runner = FunctionCoverageRunner(fn)
+    covered: set[tuple[str, int]] = set()
+    for inp in inputs:
+        runner.run(inp)
+        covered |= runner.coverage()
+    return covered
+
+def cov_stats(covered: set[tuple[str, int]], total_ref: int) -> tuple[int, float]:
+    """Calculate coverage stats in percentage"""
+    abs_val = len(covered)
+    pct_val = (abs_val / total_ref * 100.0) if total_ref > 0 else 0.0
+    return abs_val, pct_val
 
 
 if __name__ == "__main__":
@@ -98,13 +114,24 @@ if __name__ == "__main__":
     fuzzer = GreyboxFuzzer(SEEDS, Mutator(), PowerSchedule())
     runner = FunctionCoverageRunner(sut)
     outcomes = fuzzer.runs(runner, trials = TRIALS)
+    
+    seed_cov = collect_coverage(SEEDS, sut)
+    fuzz_cov = collect_coverage(fuzzer.inputs, sut)
+    reference_cov = seed_cov | fuzz_cov
+    total_ref = len(reference_cov)
+    
+    seed_abs, seed_pct = cov_stats(seed_cov, total_ref)
+    fuzz_abs, fuzz_pct = cov_stats(fuzz_cov, total_ref)
+    
 
     _, cov = population_coverage(fuzzer.inputs, sut)
     crashes = [(i, o) for i, (_, o) in zip(fuzzer.inputs, outcomes) if o == "FAIL"]
-
-    print("max coverage    :", max(cov))
-    print("population size   :", len(fuzzer.population))
-    print("unexpected crashes:", len(crashes))
+    
+    print(f"Reference coverage (max obs.): {total_ref} lines (100.00%)")
+    print(f"Initial seeds coverage       : {seed_abs}/{total_ref} ({seed_pct:.2f}%)")
+    print(f"Mutated / fuzzed coverage    : {fuzz_abs}/{total_ref} ({fuzz_pct:.2f}%)")
+    print("population size              :", len(fuzzer.population))
+    print("unexpected crashes           :", len(crashes))
     for i, _ in crashes[:5]:
         print("  ", repr(i))
 
