@@ -2,9 +2,10 @@ import os
 import random
 from typing import Any
 from pathlib import Path # For reading seeds.
-from fuzzingbook.Grammars import is_valid_grammar
+from fuzzingbook.Grammars import is_valid_grammar, trim_grammar
 from fuzzingbook.GrammarFuzzer import GrammarFuzzer
 from grammars.js_grammar import JS_GRAMMAR
+from grammars.es5_grammar import es5_grammar
 from jsparser_sut.parser import parse, JsSyntaxError
 
 def gen_initial_seeds(out_dir: str, num_seeds: int, grammar: dict[str, Any] | None, min_nonterminals: int, max_nonterminals: int):
@@ -22,7 +23,9 @@ def gen_initial_seeds(out_dir: str, num_seeds: int, grammar: dict[str, Any] | No
   output_dir = Path(out_dir)
   print(out_dir)
   
-  assert is_valid_grammar(grammar=grammar, start_symbol="<start>")
+  trimmed_grammar = trim_grammar(grammar)
+  
+  assert is_valid_grammar(grammar=trimmed_grammar, start_symbol="<start>")
   print("Grammar is valid")
   
   if len(os.listdir(output_dir)) >= num_seeds:
@@ -34,7 +37,7 @@ def gen_initial_seeds(out_dir: str, num_seeds: int, grammar: dict[str, Any] | No
   
   random.seed(1)
     
-  fuzzer = GrammarFuzzer(grammar=grammar, min_nonterminals=min_nonterminals, max_nonterminals=max_nonterminals)
+  fuzzer = GrammarFuzzer(grammar=trimmed_grammar, min_nonterminals=min_nonterminals, max_nonterminals=max_nonterminals)
   
   # Seeds is a set to ensure we don't generate duplicate seeds
   seeds, tried, rejected = set(), 0, 0
@@ -61,7 +64,7 @@ def gen_initial_seeds(out_dir: str, num_seeds: int, grammar: dict[str, Any] | No
   print(f"Seeds written to files in: {out_dir}")
   
 def main():
-  gen_initial_seeds(out_dir="fuzzing_seeds", num_seeds=50, grammar=None, min_nonterminals=5, max_nonterminals=40)
+  gen_initial_seeds(out_dir="fuzzing_seeds", num_seeds=50, grammar=es5_grammar, min_nonterminals=5, max_nonterminals=40)
 
 if __name__ == "__main__":
   main()
