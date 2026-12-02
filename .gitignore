@@ -221,5 +221,6 @@ __marimo__/
 
 #Mutmut
 /mutants
+./mutants
 
 /fuzzing_seeds

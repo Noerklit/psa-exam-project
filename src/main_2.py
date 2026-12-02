@@ -2,10 +2,6 @@ import random
 import sys
 from pathlib import Path # For reading seeds and getting the mutated file
 
-# # This is for locating the mutated file
-# PROJECT_ROOT = Path(__file__).resolve().parent.parent
-# sys.path.insert(0, str(PROJECT_ROOT / "mutants"))     # must come BEFORE the import below
-# MUTANTS_DIR = PROJECT_ROOT / "mutants"
 
 import mutants.jsparser_sut as mutmut_jsparser_lib
 import jsparser_sut as original_jsparser_lib
@@ -25,7 +21,7 @@ import signal ## For Timeouts during Mutant running
 import os
 
 #Import the file for loading the mutant names:
-from src.mutant_key_loader import load_mutant_keys
+from src.mutant_key_loader import load_mutant_keys, split_mutants
 
 
 def sut(inp: str):
@@ -82,6 +78,7 @@ def load_seeds(directory: str) -> list[str]:
     return seeds
 
 SEEDS = load_seeds("fuzzing_seeds/")
+TRIALS = 7
 
 
 def testMutation():
@@ -111,11 +108,12 @@ def cov_stats(covered: set[tuple[str, int]], total_ref: int) -> tuple[int, float
 
 if __name__ == "__main__":
     random.seed(1)
+    SEEDS = SEEDS[:3]
     print("Number of SEEDS: ", len(SEEDS))
     
     fuzzer = GreyboxFuzzer(SEEDS, Mutator(), PowerSchedule())
     runner = FunctionCoverageRunner(sut)
-    outcomes = fuzzer.runs(runner, trials=5000)
+    outcomes = fuzzer.runs(runner, trials = TRIALS)
     
     seed_cov = collect_coverage(SEEDS, sut)
     fuzz_cov = collect_coverage(fuzzer.inputs, sut)
@@ -154,41 +152,46 @@ if __name__ == "__main__":
             print(f"\n--- Test case {i} ---")
             print("Input:", repr(inp))
             print("Outcome:", outcome)
+        if i == 1 or i == 2 or i == 3 or i == 4:
+            print(f"\n--- Test case {i} ---")
+            print("Input:", repr(inp))
+            print("Outcome:", outcome)
 
     # ---------------------------------------------------------------------------------------------
     # Mutation guided fuzzer
 
     names = load_mutant_keys(Path(mutmut_jsparser_lib.__file__).resolve().parent)
+    train, test = split_mutants(names, seed=42)
     # Manual names, used for testing
     #names = ["toml_sut._parser.x_loads__mutmut_90", "toml_sut._parser.x_loads__mutmut_106", "toml_sut._parser.x_loads__mutmut_40", "toml_sut._parser.x\u01c1NestedDict\u01c1append_nest_to_list__mutmut_8", "toml_sut._parser.x_skip_comments_and_array_ws__mutmut_10", "toml_sut._parser.x_key_value_rule__mutmut_6", "toml_sut._parser.x_parse_key_value_pair__mutmut_20", "toml_sut._parser.x_parse_key_value_pair__mutmut_30"]
 
     if len(names) == 0:
         raise SystemExit("No mutants found. Run 'uv run mutmut run' once for generating the mutant file")
     print("\n=======================")
-    print("Number of mutants used:", len(names))
+    print("Number of mutants used for training:", len(train))
 
     random.seed(1)
     # testMutation()
 
-    fuzzer_2 = GreyboxFuzzer_MutationGuided(SEEDS, Mutator(), MutantSchedule())
-    runner_2 = MutationGuidedRunner(behaviour, names)
-    outcomes_2 = fuzzer_2.runs(runner_2, trials=3)
+    fuzzer_mutation = GreyboxFuzzer_MutationGuided(SEEDS, Mutator(), MutantSchedule())
+    runner_mutation = MutationGuidedRunner(behaviour, train)
+    outcomes_mutation = fuzzer_mutation.runs(runner_mutation, trials=TRIALS)
 
-    print("Total generated inputs :", len(fuzzer_2.inputs))
-    print("Population size  :", len(fuzzer_2.population))
-    print("Mutants killed   :", len(fuzzer_2.killed_so_far), " out of ", len(names))
-    print("Mutants NOT killed :", len(names) - len(fuzzer_2.killed_so_far))
+    print("Total generated inputs :", len(fuzzer_mutation.inputs))
+    print("Population size  :", len(fuzzer_mutation.population))
+    print("Mutants killed   :", len(fuzzer_mutation.killed_so_far), " out of ", len(train))
+    print("Mutants NOT killed :", len(train) - len(fuzzer_mutation.killed_so_far))
 
 
     SURVIVORS_PRINTED = 10
-    for name in sorted(set(names) - fuzzer_2.killed_so_far)[:SURVIVORS_PRINTED]:
+    for name in sorted(set(train) - fuzzer_mutation.killed_so_far)[:SURVIVORS_PRINTED]:
         print("   survived:", name)
-    if (len(names) - len(fuzzer_2.killed_so_far)) > SURVIVORS_PRINTED:
+    if (len(train) - len(fuzzer_mutation.killed_so_far)) > SURVIVORS_PRINTED:
         print("   ...")
 
 
     # printing some examples of the seeds
-    for i, (inp, outcome) in enumerate(zip(fuzzer_2.inputs, outcomes_2)):
+    for i, (inp, outcome) in enumerate(zip(fuzzer_mutation.inputs, outcomes_mutation)):
             if i % 300 == 0:
                 print(f"\n--- Test case {i} ---")
                 print("Input:", repr(inp))
@@ -200,6 +203,35 @@ if __name__ == "__main__":
 
     print("POPULATION REMAINING")
     print("----------------------------------------------------------")
-    for i, ele in enumerate(fuzzer_2.population):
+    for i, ele in enumerate(fuzzer_mutation.population):
         print(f"population number {i}, is: {ele}")
+
+    _, cov_mutation = population_coverage(fuzzer_mutation.inputs, sut)
+
+
+    print("----| COMPARISON |----")
+    print("max coverage for GreyBoxFuzzer    :", max(cov))
+    print("max coverage for mutation guided fuzzing    :", max(cov_mutation))
+
+    # mutations killed by population for GreyBoxFuzzer
+    runner_test = MutationGuidedRunner(behaviour, test)
+
+    killed_test = set()
+    for s in fuzzer.population:
+        _, _, killed = runner_test.run(s.data)
+        killed_test |= killed # Puts all the mutants that are killed into the set of killed_test
+
+    print("test mutants killed by the population of GreyBoxFuzzer:", len(killed_test), "of", len(test))
+
+
+    # mutations killed by population for the mutation guided fuzzer
+    runner_mutation_test = MutationGuidedRunner(behaviour, test) # I  know it is in principle the same as the runner above, just want to ensure i have not missed anything.
     
+    killed_mutation_test = set()
+    for s in fuzzer_mutation.population:
+        _, _, killed = runner_mutation_test.run(s.data)
+        killed_mutation_test |= killed # Puts all the mutants that are killed into the set of killed_test
+    
+    print("test mutants killed by mutation guided fuzzing:", len(killed_mutation_test), "of", len(test))
+
+

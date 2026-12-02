@@ -43,7 +43,7 @@ def split_mutants(mutant_names, train_ratio=0.8, seed=None):
         * mutn
     """
     mutant_names = list(mutant_names)  # copy, so the original list is not changed
-    rng = random.Random(mutant_names)
+    rng = random.Random(seed)
     rng.shuffle(mutant_names)
 
     cut = int(len(mutant_names) * train_ratio)
