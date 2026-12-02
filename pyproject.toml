@@ -12,7 +12,7 @@ dependencies = [
 
 [dependency-groups]
 dev = [
-    "mutmut>=3.8.1",
+    "mutmut>=3.9.0",
     "pytest>=9.2.0",
 ]
 
@@ -23,6 +23,9 @@ pythonpath = ["."]
 source_paths = ["jsparser_sut"]
 pytest_add_cli_args_test_selection = ["tests/"]
 do_not_mutate = ["jsparser_sut/pyjsparserdata.py", "jsparser_sut/std_nodes.py", "jsparser_sut/__init__.py"]
+disable_mutation_types = [
+    "string.wrap", "string.lower", "string.upper",
+]
 
 [tool.uv.sources]
 pyan = { git = "https://github.com/uds-se/pyan" }

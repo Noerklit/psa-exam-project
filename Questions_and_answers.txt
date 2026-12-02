@@ -46,3 +46,11 @@ Questions:
 - Should all initial seeds generated be valid inputs for the parser?
 - We are both quite confused on how we should approach optimization, in terms of choosing mutants, as we are now 
 	encountering an issue of runs taking very long, since the parser is much bigger and we have many more mutants.
+
+
+
+Questions (03/10-2026):
+- What is "asserting the seeds are valid" in this context? should it be that it is valid javaScript, or that the parser does not throw an error? (notice that the parser implemnted all functionalities of JavaScript)
+- Is it 10 pages with figures, or without figures. And what is the amount of letters for a page?
+- Should we vary/control the amount of trials? Should it be the same for both.
+- Is it okay that we have chosen to ignore string.wrap, string.upper, string.lower to limit the amount of variables? assuming we can argument for this being to save computation power?

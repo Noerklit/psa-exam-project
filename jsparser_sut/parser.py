@@ -1179,7 +1179,7 @@ class PyJsParser:
         self.firstCoverInitializedNameError = oldFirstCoverInitializedNameError or self.firstCoverInitializedNameError
         return result
 
-    def parseArrayPattern(self):
+    def parseArrayPattern(self): # pragma: no mutate block
         raise Ecma51NotSupported('ArrayPattern')
 
         node = Node()
@@ -1224,7 +1224,7 @@ class PyJsParser:
         init = self.parsePatternWithDefault()
         return node.finishProperty('init', key, computed, init, false, false)
 
-    def parseObjectPattern(self):
+    def parseObjectPattern(self): # pragma: no mutate block
         raise Ecma51NotSupported('ObjectPattern')
         node = Node()
         properties = []
@@ -2252,7 +2252,7 @@ class PyJsParser:
         self.consumeSemicolon()
         return node.finishLexicalDeclaration(declarations, kind)
 
-    def parseRestElement(self):
+    def parseRestElement(self): # pragma: no mutate block
         raise Ecma51NotSupported('RestElement')
         node = Node()
 
