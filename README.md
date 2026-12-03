@@ -12,6 +12,7 @@ git clone <repo-url> ~/psa-exam-project
 cd ~/psa-exam-project
 uv sync
 ```
+NOTICE! if you do not run on a Windows computer, please see guide on this [link](https://docs.astral.sh/uv/getting-started/installation/) to set up uv , and follow the rest of the guide after:
 
 `uv sync` creates `.venv` and installs everything from `uv.lock`, including `pyan` (built from GitHub, so `git` must be installed).
 
@@ -88,6 +89,7 @@ Reference result before the rename (seed 1, 5000 trials, 4 seeds): coverage **35
 
 
 ### Mutation testing
+This is for generating and exploring the mutants that we later on use for mutation guided fuzzing. This also needs to be done before you can run main.
 
 ```bash
 uv run mutmut run             # generate mutants and run tests on each
@@ -97,5 +99,7 @@ uv run mutmut browse          # interactive terminal UI
 uv run mutmut apply <id>      # apply a mutant to the source (undo with git checkout)
 ```
 
-Mutmut writes its mutated copy to `mutants/`. Delete it if state gets confused: `rm -rf mutants/`.
+Mutmut writes its mutated copy to `mutants/`. 
+
+Delete this folder if the state gets confused, by running: `rm -rf mutants/`.
 
