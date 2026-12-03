@@ -95,7 +95,7 @@ def testMutation():
 def printSampleInputOutput(input, output, items):
     """
     Prints the input given to the mutant or SUT, and the corresponding output returned by the mutant or SUT.
-    You can also index what indexes of the input-output should be returned by giving either an int for a specific index, or a range() of numbers for multible indexes.
+    You can also choose what indexes of the input-output should be returned by giving either an int for a specific index, or a range() of numbers for multible indexes.
 
     input:
         input - the list of inputs given to the fuzzer
