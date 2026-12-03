@@ -165,7 +165,7 @@ def query_yes_no(question, default="yes"):
 
 if __name__ == "__main__":
 
-    PRINT_DETAILS = query_yes_no("Do you want to print details of the run, with samples of input/outputs, and remaning population?", "no")
+    PRINT_DETAILS = query_yes_no("Do you want to print details of the run, with samples of input/outputs, and remaining population?", "no")
 
     random.seed(1)
     SMALL_SEEDS = SEEDS[:3] #      <------------------------- ONLY FOR TESTING PURPOSES!!!!!!
