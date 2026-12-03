@@ -54,3 +54,4 @@ Questions (03/10-2026):
 - Is it 10 pages with figures, or without figures. And what is the amount of letters for a page?
 - Should we vary/control the amount of trials? Should it be the same for both.
 - Is it okay that we have chosen to ignore string.wrap, string.upper, string.lower to limit the amount of variables? assuming we can argument for this being to save computation power?
+- How do we know how many min_nonterminals and max_nonterminals we need?
