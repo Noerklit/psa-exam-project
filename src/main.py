@@ -84,7 +84,7 @@ PRINT_DETAILS = False
 
 def testMutation():
     """
-    FOR TESTING OF MUTATIONS, by giving a samle input, 
+    FOR TESTING OF MUTATIONS, by giving a sample input, 
     and determining if the orginial system's behaviour differs from the mutants behaviour
     """
     print("Using        :", mutmut_jsparser_lib.__file__)
@@ -95,7 +95,7 @@ def testMutation():
 def printSampleInputOutput(input, output, items):
     """
     Prints the input given to the mutant or SUT, and the corresponding output returned by the mutant or SUT.
-    You can also index what indexes of the input-output should be returned by giving either an int for a specific index, or a range() of numbers for multible indexes.
+    You can also choose what indexes of the input-output should be returned by giving either an int for a specific index, or a range() of numbers for multible indexes.
 
     input:
         input - the list of inputs given to the fuzzer
@@ -165,7 +165,7 @@ def query_yes_no(question, default="yes"):
 
 if __name__ == "__main__":
 
-    PRINT_DETAILS = query_yes_no("Do you want to print details of the run, with samples of input/outputs, and remaning population?", "no")
+    PRINT_DETAILS = query_yes_no("Do you want to print details of the run, with samples of input/outputs, and remaining population?", "no")
 
     random.seed(1)
     SMALL_SEEDS = SEEDS[:3] #      <------------------------- ONLY FOR TESTING PURPOSES!!!!!!
