@@ -84,7 +84,7 @@ PRINT_DETAILS = False
 
 def testMutation():
     """
-    FOR TESTING OF MUTATIONS, by giving a samle input, 
+    FOR TESTING OF MUTATIONS, by giving a sample input, 
     and determining if the orginial system's behaviour differs from the mutants behaviour
     """
     print("Using        :", mutmut_jsparser_lib.__file__)
