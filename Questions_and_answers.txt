@@ -49,12 +49,25 @@ Questions:
 
 
 
-Questions (03/10-2026):
+Questions (03/12-2026):
 - What is "asserting the seeds are valid" in this context? should it be that it is valid javaScript, or that the parser does not throw an error? (notice that the parser implemnted all functionalities of JavaScript)
+	- Try to split up errors in the ones that are invalidJSSyntax and notImplementedError
 - Is it 10 pages with figures, or without figures. And what is the amount of letters for a page?
+	- with everything, figures and stuff like that
 - Should we vary/control the amount of trials? Should it be the same for both.
+	- It should be both.
+	- Reflect on this being slower
 - Is it okay that we have chosen to ignore string.wrap, string.upper, string.lower to limit the amount of variables? assuming we can argument for this being to save computation power?
+	- Argument on why we do this in the report. 
 - How do we know how many min_nonterminals and max_nonterminals we need?
+	- Experimentation, this varys on the different SUT's. Or you could have a set range of from where to where is a reasonable amount.
 - Should code be part of the report, or do you want it high level i.e. only talking about the implmentation, without showing the actual code?
+	- Only specific parts of the code that is interesting. It should not be ALL the code.
+	- Mayhaps a class diagram?
 - How should we give you the code? should we just zip the whole folder with a ReadMe on how to run it?
+	- ReadMe describing how you run it. They will maybe run it locally
 - For the conclusion, do you have any preferences for how we should show the output of our program? Screenshot, saved and made into a table? something else?
+	- Put the result in a table.
+- How set are you on the template
+	- line space and text size should be the same as the template.
+	- THERE NEEDS TO BE A Use of Gen AI section!!!
