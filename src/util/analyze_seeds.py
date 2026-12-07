@@ -1,84 +1,42 @@
-import random
 from pathlib import Path
 from statistics import mean
-from fuzzingbook.MutationFuzzer import FunctionCoverageRunner
-from jsparser_sut.parser import parse, JsSyntaxError
+
+from fuzzingbook.Coverage import population_coverage
+from matplotlib import pyplot as plt
+
+from jsparser_sut.parser import parse
+from src.util.generate_seeds import gen_seeds
 
 
-def load_seeds_from_dir(directory: str = "fuzzing_seeds") -> list[str]:
-    seeds: list[str] = []
-    for path in sorted(Path(directory).iterdir()):
-        if path.is_file():
-            with open(path, "r", encoding="utf-8", newline="") as f:
-                seeds.append(f.read())
-    return seeds
+def save_plot(filename: str):
+    out = Path("plots")
+    out.mkdir(exist_ok=True)
+    plt.savefig(out / filename, dpi=150, bbox_inches="tight")
+    plt.close()
 
 
-def sut_parse(inp: str):
-    try:
-        return parse(inp)
-    except JsSyntaxError:
-        return None
+def analyze_avg_seed_coverage(num_seeds: int, min_nonterminals: int, max_nonterminals: int, runs: int) -> list[float]:
+    """Gennemsnitlig kumulativ coverage (antal linjer) efter 1..num_seeds seeds."""
+    curves = []
+    for run in range(runs):
+        seeds = gen_seeds(None, num_seeds, None, min_nonterminals, max_nonterminals, rng_seed=run + 1)
+        _, curve = population_coverage(seeds, parse)
+        curve += [curve[-1]] * (num_seeds - len(curve))  # If there were too few generated
+        curves.append(curve)
 
+    avg = [mean(c[i] for c in curves) for i in range(num_seeds)]
 
-def cumulative_curve(seeds: list[str], fn) -> list[int]:
-    """Cumulative number of unique (function, line)-pairs after 1..len(seeds)"""
-    runner = FunctionCoverageRunner(fn)
-    covered: set[tuple[str, int]] = set()
-    curve: list[int] = []
-    for s in seeds:
-        runner.run(s)
-        covered |= runner.coverage()
-        curve.append(len(covered))
-    return curve
+    plt.plot(range(1, num_seeds + 1), avg)
+    plt.xlabel("Number of seeds")
+    plt.ylabel("Covered lines (average)")
+    plt.title(f"Average over {runs} runs (nonterminals {min_nonterminals}-{max_nonterminals})")
+    save_plot(f"avg_seed_coverage_{min_nonterminals}_{max_nonterminals}.png")
+    return avg
 
-
-def analyze_existing_seeds(seed_dir: str = "fuzzing_seeds", shuffles: int = 10):
-    seeds = load_seeds_from_dir(seed_dir)
-    n = len(seeds)
-    if n == 0:
-        print(f"No seeds found in '{seed_dir}'.")
-        return
-
-    # 1. Kurve i den faktiske filrækkefølge
-    ordered_curve = cumulative_curve(seeds, sut_parse)
-    total_ordered = ordered_curve[-1]
-
-    # 2. Gennemsnitlig kurve over tilfældige rækkefølger af de samme seeds
-    shuffled_curves: list[list[int]] = []
-    for r in range(shuffles):
-        rng = random.Random(r + 1)
-        perm = seeds[:]
-        rng.shuffle(perm)
-        shuffled_curves.append(cumulative_curve(perm, sut_parse))
-
-    avg_curve = [mean(c[i] for c in shuffled_curves) for i in range(n)]
-    final_avg = avg_curve[-1]
-
-    checkpoints = [k for k in (1, 5, 10, 15, 20, 30, 40, 50) if k <= n]
-    if n not in checkpoints:
-        checkpoints.append(n)
-
-    print(f"Analyzing {n} existing seeds from '{seed_dir}' (calculated over {shuffles} permutations):")
-    prev_val = 0.0
-    prev_k = 0
-    for k in checkpoints:
-        ord_val = ordered_curve[k - 1]
-        avg_val = avg_curve[k - 1]
-        pct_of_max = (avg_val / final_avg * 100.0) if final_avg > 0 else 0.0
-        gain_per_seed = (avg_val - prev_val) / (k - prev_k) if (k - prev_k) > 0 else 0.0
-        print(
-            f"  k={k:2d} seeds | fil-orden: {ord_val:4d} linjer | "
-            f"snit: {avg_val:7.2f} linjer ({pct_of_max:6.2f}% af {n}-seed snit) | "
-            f"+{gain_per_seed:.2f} linjer/seed siden k={prev_k}"
-        )
-        prev_val = avg_val
-        prev_k = k
-
-    print(f"Samlet dækning for alle {n} seeds: {total_ordered} linjer")
 
 def main():
-    analyze_existing_seeds(seed_dir="fuzzing_seeds", shuffles=10)
+    analyze_avg_seed_coverage(num_seeds=100, min_nonterminals=5, max_nonterminals=40, runs=10)
+
 
 if __name__ == "__main__":
     main()
