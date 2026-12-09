@@ -476,7 +476,7 @@ class GreyboxFuzzer_MutationGuided(AdvancedMutationFuzzer):
             seed.mutants_killed = mutants_killed
             self.population.append(seed)
             
-        return (result, outcome)
+        return (outcome, result)
         
 
 if __name__ == '__main__':
