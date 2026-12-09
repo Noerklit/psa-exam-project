@@ -463,13 +463,12 @@ class GreyboxFuzzer_MutationGuided(AdvancedMutationFuzzer):
 
         self.schedule.record(mutants_killed) #Make sure to record the mutants killed, for the scehduler!
 
-        new_kills = mutants_killed - self.killed_so_far ## This creates the set of killed mutants that have NOT been seen before
+        kills_of_mutant = frozenset(mutants_killed)
 
         ## We try to scehdule a seed if it kills an unkilled mutant, or the population is currently empty
-        if len(new_kills) > 0 or len(self.population) == 0:
+        if (kills_of_mutant not in self.killed_so_far) or len(self.population) == 0:
 
-            for mutant in new_kills:
-                self.killed_so_far.add(mutant) ## add the new mutants killed to the set of mutants.
+            self.killed_so_far.add(kills_of_mutant) ## add the mutants killed by this seed to the count, so no duplicates.
 
             # Adding this seed to the population
             seed = Seed(self.inp) 
