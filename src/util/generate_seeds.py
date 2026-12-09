@@ -31,12 +31,11 @@ def gen_seeds(out_dir: str, num_seeds: int, grammar: dict[str, Any] | None, min_
   seeds: list[str] = []
   seen: set[str] = set()
   tried = 0
-  while len(seeds) < num_seeds and tried < 5000:
+  while len(seeds) < num_seeds and tried < 50000:
     tried += 1
     string = fuzzer.fuzz()
     if string in seen:
       continue
-    # Is this try block actually what we should do to ensure that a seed is valid? Or is this cherry picking?
     try:
       parse(string)
     except JsSyntaxError:
@@ -44,11 +43,9 @@ def gen_seeds(out_dir: str, num_seeds: int, grammar: dict[str, Any] | None, min_
     
     seen.add(string)
     seeds.append(string)
-    print("Length of seeds: ", len(seeds))
   
   if out_dir:
     write_seeds_to_dir(out_dir, num_seeds, seeds)
-  
   return seeds
     
 
