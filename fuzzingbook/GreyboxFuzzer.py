@@ -459,7 +459,7 @@ class GreyboxFuzzer_MutationGuided(AdvancedMutationFuzzer):
         we add the input to our population 
         (The runner for this needs to be defined as well)    
         """
-        outcome, result, mutants_killed = super().run(runner)     # This calls the self.fuzz() for us
+        result, outcome, mutants_killed = super().run(runner)     # This calls the self.fuzz() for us
 
         self.schedule.record(mutants_killed) #Make sure to record the mutants killed, for the scehduler!
 
@@ -476,7 +476,7 @@ class GreyboxFuzzer_MutationGuided(AdvancedMutationFuzzer):
             seed.mutants_killed = mutants_killed
             self.population.append(seed)
             
-        return (outcome, result)
+        return (result, outcome)
         
 
 if __name__ == '__main__':
