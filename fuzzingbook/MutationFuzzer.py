@@ -480,7 +480,7 @@ class MutationGuidedRunner(Runner):
         else:
             result = None
 
-        return (outcome, result, killed)
+        return (result, outcome, killed)
 
 if __name__ == '__main__':
     http_runner = FunctionCoverageRunner(http_program)
