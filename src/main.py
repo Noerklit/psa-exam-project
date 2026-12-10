@@ -22,6 +22,8 @@ import os
 
 #Import the file for loading the mutant names:
 from src.mutant_key_loader import load_mutant_keys, split_mutants
+# Import Mutation runner that filters on functions to not run all mutants
+from src.mutant_reachability import FunctionFilteredMutationRunner
 
 
 def sut(inp: str):
@@ -78,7 +80,7 @@ def load_seeds(directory: str) -> list[str]:
     return seeds
 
 SEEDS = load_seeds("fuzzing_seeds/")
-TRIALS = 40
+TRIALS = 5000
 PRINT_DETAILS = False
 
 
@@ -115,7 +117,7 @@ def printSampleInputOutput(input, output, items):
         
 def killed_by_population(population, mutants) -> set:
     runner = MutationGuidedRunner(behaviour, mutants)
-    killed: set = set()
+    killed = set()
     for s in population:
         _, _, k = runner.run(s.data)
         killed |= k
@@ -154,17 +156,27 @@ def query_yes_no(question, default="yes"):
         else:
             sys.stdout.write("Please respond with 'yes' or 'no' " "(or 'y' or 'n').\n")
 
+def write_seedPop_to_dir(out_dir: str, seeds: list[str]):
+    output_dir = Path(out_dir)
+    output_dir.mkdir(parents=True, exist_ok=True)
+    print(out_dir)
+    
+    for i in range(len(seeds)):
+        with open(output_dir / f"seed_{i:03d}.js", "w", encoding="utf-8", newline="") as f:
+            f.write(seeds[i].data)
+    print(f"Seeds written to files in: {out_dir}")
+
 
 if __name__ == "__main__":
 
     print_details = query_yes_no("Do you want to print details of the run, with samples of input/outputs, and remaining population?", "no")
 
     random.seed(1)
-    SMALL_SEEDS = SEEDS[:20] #      <------------------------- ONLY FOR TESTING PURPOSES!!!!!!
+    # SMALL_SEEDS = SEEDS[:20] #      <------------------------- ONLY FOR TESTING PURPOSES!!!!!!
     print("Number of SEEDS: ", len(SEEDS))
 
     # ---------- Greybox fuzzer ----------
-    fuzzer = GreyboxFuzzer(SMALL_SEEDS, Mutator(), PowerSchedule())
+    fuzzer = GreyboxFuzzer(SEEDS, Mutator(), PowerSchedule())
     runner = FunctionCoverageRunner(sut)
     outcomes = fuzzer.runs(runner, trials = TRIALS)
     crashes = [(i, o) for i, (_, o) in zip(fuzzer.inputs, outcomes) if o == "FAIL"]
@@ -176,17 +188,18 @@ if __name__ == "__main__":
     train, test = split_mutants(names, seed=42)
 
     random.seed(1)
-    fuzzer_mutation = GreyboxFuzzer_MutationGuided(SMALL_SEEDS, Mutator(), MutantSchedule())
-    runner_mutation = MutationGuidedRunner(behaviour, train)
+    fuzzer_mutation = GreyboxFuzzer_MutationGuided(SEEDS, Mutator(), MutantSchedule())
+    # runner_mutation = MutationGuidedRunner(behaviour, train)
+    runner_mutation = FunctionFilteredMutationRunner(behaviour, train)
     outcomes_mutation = fuzzer_mutation.runs(runner_mutation, trials=TRIALS)
 
     # --------- Coverage ------------
     seed_cov, _ = population_coverage(SEEDS, sut)
     grey_cov, grey_curve = population_coverage(fuzzer.inputs, sut)
-    mut_cov, mut_curve = population_coverage(fuzzer_mutation.inputs, sut)
-    
+    mut_cov, mut_curve = population_coverage(fuzzer_mutation.inputs, sut) 
     # Max coverage is a union of all we have seen
-    total_coverage = len(seed_cov | grey_cov | mut_cov)
+    # total_coverage = len(seed_cov | grey_cov | mut_cov)
+    total_coverage = 1500
     
     def pct(cov) -> str:
         return f"{len(cov)}/{total_coverage} ({len(cov) / total_coverage * 100:.2f}%)" if total_coverage else "n/a"
@@ -214,8 +227,8 @@ if __name__ == "__main__":
     print("Population size  :", len(fuzzer_mutation.population))
     print(f"MutationGuided fuzzer coverage: {pct(mut_cov)}")
     
-    survivors = sorted(set(train) - fuzzer_mutation.killed_so_far)
-    print("Mutants killed   :", len(fuzzer_mutation.killed_so_far), " out of ", len(train))
+    survivors = sorted(set(train) - fuzzer_mutation.all_killed)
+    print("Mutants killed   :", len(fuzzer_mutation.all_killed), " out of ", len(train))
     print("Mutants NOT killed :", len(survivors))
 
     #print survivors if PRINT_DETAILS is set to true
@@ -241,10 +254,11 @@ if __name__ == "__main__":
     print("Coverage for GreyBoxFuzzer: ", max(grey_curve))
     print("Coverage for Mutation Guided Fuzzer: ", max(mut_curve))
     
-    print("test mutants killed by the population of GreyBoxFuzzer: ", 
-          len(killed_by_population(fuzzer.population, test)), "of", len(test))
-    print("test mutants killed by the population of MutationGuidedFuzzer: ", 
-          len(killed_by_population(fuzzer_mutation.population, test)), "of", len(test))
+    grey_test_killed = len(killed_by_population(fuzzer.population, test))
+    mut_test_killed = len(killed_by_population(fuzzer_mutation.population, test))
+
+    print(f"Test mutants killed by GreyBoxFuzzer population: {grey_test_killed} / {len(test)}")
+    print(f"Test mutants killed by MutationGuidedFuzzer population: {mut_test_killed} / {len(test)}")
 
     if print_details:
         print(" ")
@@ -255,5 +269,7 @@ if __name__ == "__main__":
         print("sample of the input/outputs for mutation guided fuzzer")
         printSampleInputOutput(fuzzer_mutation.inputs, outcomes_mutation, 1)
         printSampleInputOutput(fuzzer_mutation.inputs, outcomes_mutation, range(4,6))
-
+        
+    # write_seedPop_to_dir(out_dir="coverage_guided_fuzzed_seeds", seeds = fuzzer.population)
+    # write_seedPop_to_dir(out_dir="mutation_guided_fuzzed_seeds", seeds = fuzzer_mutation.population)
 

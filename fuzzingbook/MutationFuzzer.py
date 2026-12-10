@@ -121,7 +121,7 @@ if __name__ == '__main__':
     import random
     random.seed(2001)
 
-from typing import Tuple, List, Callable, Set, Any
+from typing import Literal, Tuple, List, Callable, Set, Any
 
 from urllib.parse import urlparse
 
@@ -460,7 +460,7 @@ class MutationGuidedRunner(Runner):
         self.behaviour = behaviour
         self.mutant_names = list(mutant_names)
 
-    def run(self, inp):
+    def run(self, inp) -> Tuple[Any | None, Literal['FAIL', 'PASS'], set]:
         original = self.behaviour(None, inp)
 
         killed = set()

@@ -34,12 +34,12 @@ def analyze_avg_seed_coverage(num_seeds: int, min_nonterminals: int, max_nonterm
     plt.xlabel("Number of seeds")
     plt.ylabel("Covered lines (average)")
     plt.title(f"Average over {runs} runs (nonterminals {min_nonterminals}-{max_nonterminals})")
-    save_plot(f"avg_seed_coverage_{min_nonterminals}_{max_nonterminals}_over_{runs}_runs.png")
+    save_plot(f"avg_seed_coverage_of_{len(seeds)}_with_{min_nonterminals}_{max_nonterminals}_over_{runs}_runs.png")
     return avg
 
 
 def main():
-    analyze_avg_seed_coverage(num_seeds=100, min_nonterminals=10, max_nonterminals=100, runs=20)
+    analyze_avg_seed_coverage(num_seeds=25, min_nonterminals=5, max_nonterminals=40, runs=20)
 
 
 if __name__ == "__main__":

@@ -67,7 +67,7 @@ def write_seeds_to_dir(out_dir: str, num_seeds: int, seeds: list[str]):
   print(f"Seeds written to files in: {out_dir}")
   
 def main():
-  gen_seeds(out_dir="fuzzing_seeds", num_seeds=50, grammar=es5_grammar, min_nonterminals=5, max_nonterminals=40, rng_seed=1)
+  gen_seeds(out_dir="fuzzing_seeds", num_seeds=10, grammar=es5_grammar, min_nonterminals=2, max_nonterminals=5, rng_seed=1)
 
 if __name__ == "__main__":
   main()
