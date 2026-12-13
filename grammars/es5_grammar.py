@@ -3,6 +3,9 @@
 # The conversion from ANTLR grammar to a python grammar compatible with the GrammarFuzzer, was done in tandem with
 # Gemini and Claude.
 
+# Updated grammar extending ES5.1 with supported ES6 constructs and cheap ES5 gaps
+# for use with Fuzzingbook's GrammarFuzzer and jsparser_sut.
+
 es5_grammar = {
     "<start>": ["<program>"],
     "<program>": ["<sourceElements>", ""],
@@ -13,6 +16,21 @@ es5_grammar = {
     "<sourceElement>": [
         "<statement>",
         "<functionDeclaration>",
+        "<lexicalDeclaration>",
+        "<comment>",
+    ],
+
+    # Comments (cheap ES5 coverage)
+    "<comment>": [
+        "// <commentText>\n",
+        "/* <commentText> */",
+    ],
+    "<commentText>": [
+        "",
+        "a",
+        "1",
+        " ",
+        "a <commentText>",
     ],
 
     # Statements
@@ -36,8 +54,8 @@ es5_grammar = {
     ],
     "<loopBody>": [
         "<statement>",
-        "{ <statementList> break<eos> }",
-        "{ <statementList> continue<eos> }",
+        "{ <statementList> <breakStatement> }",
+        "{ <statementList> <continueStatement> }",
     ],
     "<statementList>": [
         "<statement>",
@@ -56,6 +74,7 @@ es5_grammar = {
     ],
     "<initialiser>": [
         "= <singleExpression>",
+        "= <arrowFunction>",
     ],
     "<emptyStatement>": [
         ";",
@@ -72,8 +91,10 @@ es5_grammar = {
         "while (<expressionSequence>) <loopBody>",
         "for (<optExpressionSequence>; <optExpressionSequence>; <optExpressionSequence>) <loopBody>",
         "for (var <variableDeclarationList>; <optExpressionSequence>; <optExpressionSequence>) <loopBody>",
+        "for (let <variableDeclarationList>; <optExpressionSequence>; <optExpressionSequence>) <loopBody>",
         "for (<lhs> in <expressionSequence>) <loopBody>",
         "for (var <variableDeclaration> in <expressionSequence>) <statement>",
+        "for (let <identifier> in <expressionSequence>) <statement>",
     ],
     "<optExpressionSequence>": [
         "",
@@ -119,6 +140,7 @@ es5_grammar = {
     ],
     "<labelledStatement>": [
         "<identifier>: <statement>",
+        "<identifier>: for (<optExpressionSequence>; <optExpressionSequence>; <optExpressionSequence>) <loopBody>",
     ],
     "<throwStatement>": [
         "throw <expressionSequence><eos>",
@@ -138,7 +160,20 @@ es5_grammar = {
         "debugger<eos>",
     ],
 
-    # Functions
+    # ES6 Lexical Declarations (let / const)
+    "<lexicalDeclaration>": [
+        "let <variableDeclarationList><eos>",
+        "const <constDeclarationList><eos>",
+    ],
+    "<constDeclarationList>": [
+        "<constDeclaration>",
+        "<constDeclaration>, <constDeclarationList>",
+    ],
+    "<constDeclaration>": [
+        "<identifier> <initialiser>",
+    ],
+
+    # Functions & Arrow Functions
     "<functionDeclaration>": [
         "function <identifier>(<optFormalParameterList>) { <functionBody> }",
     ],
@@ -153,8 +188,18 @@ es5_grammar = {
     "<functionBody>": [
         "",
         "<sourceElements>",
-        "<sourceElements>\nreturn <expressionSequence><eos>",
-        "return<eos>",
+        "<sourceElements>\n<returnStatement>",
+        "<returnStatement>",
+    ],
+    "<arrowFunction>": [
+        "<identifier> => <arrowBody>",
+        "(<optFormalParameterList>) => <arrowBody>",
+    ],
+    "<arrowBody>": [
+        "<literal>",
+        "<identifier>",
+        "(<singleExpression>)",
+        "{ <functionBody> }",
     ],
 
     # Arrays & Objects
@@ -188,6 +233,10 @@ es5_grammar = {
     ],
     "<propertyAssignment>": [
         "<propertyName>: <singleExpression>",
+        "<propertyName>: <arrowFunction>",
+        "[<singleExpression>]: <singleExpression>",
+        "<identifier>",
+        "<propertyName>() { <functionBody> }",
         "get <propertyName>() { <functionBody> }",
         "set <propertyName>(<propertySetParameterList>) { <functionBody> }",
     ],
@@ -198,6 +247,25 @@ es5_grammar = {
     ],
     "<propertySetParameterList>": [
         "<identifier>",
+    ],
+
+    # Template Literals (ES6)
+    "<templateLiteral>": [
+        "`<templateChars>`",
+        "`<templateChars>${<expressionSequence>}<templateChars>`",
+    ],
+    "<templateChars>": [
+        "",
+        "<templateChar><templateChars>",
+    ],
+    "<templateChar>": [
+        "a",
+        "b",
+        " ",
+        "1",
+        "\\n",
+        "\\t",
+        "\\u{41}",
     ],
 
     # Arguments, Left-Hand Sides & Expressions
@@ -213,6 +281,8 @@ es5_grammar = {
     "<argumentList>": [
         "<singleExpression>",
         "<singleExpression>, <argumentList>",
+        "<arrowFunction>",
+        "<arrowFunction>, <argumentList>",
     ],
     "<expressionSequence>": [
         "<singleExpression>",
@@ -221,9 +291,11 @@ es5_grammar = {
     "<singleExpression>": [
         "function (<optFormalParameterList>) { <functionBody> }",
         "function <identifier>(<optFormalParameterList>) { <functionBody> }",
+        "<arrowFunction>",
         "<singleExpression>[<expressionSequence>]",
         "<singleExpression>.<identifierName>",
         "<singleExpression><arguments>",
+        "<singleExpression><templateLiteral>",
         "new <singleExpression>",
         "new <singleExpression><arguments>",
         "<lhs>++",
@@ -279,6 +351,7 @@ es5_grammar = {
         "null",
         "<booleanLiteral>",
         "<stringLiteral>",
+        "<templateLiteral>",
         "<regularExpressionLiteral>",
         "<numericLiteral>",
     ],
@@ -290,6 +363,8 @@ es5_grammar = {
         "<decimalLiteral>",
         "<hexIntegerLiteral>",
         "<octalIntegerLiteral>",
+        "<binaryIntegerLiteral>",
+        "<es6OctalIntegerLiteral>",
     ],
     "<decimalLiteral>": [
         "<decimalIntegerLiteral>.<decimalDigits><optExponentPart>",
@@ -331,6 +406,19 @@ es5_grammar = {
     "<octalIntegerLiteral>": [
         "0<octalDigits>",
     ],
+    "<es6OctalIntegerLiteral>": [
+        "0o<octalDigits>",
+        "0O<octalDigits>",
+    ],
+    "<binaryIntegerLiteral>": [
+        "0b<binaryDigits>",
+        "0B<binaryDigits>",
+    ],
+    "<binaryDigits>": [
+        "<binaryDigit>",
+        "<binaryDigit><binaryDigits>",
+    ],
+    "<binaryDigit>": ["0", "1"],
     "<octalDigits>": [
         "<octalDigit>",
         "<octalDigit><octalDigits>",
@@ -346,14 +434,16 @@ es5_grammar = {
         "<doubleStringChar><doubleStringChars>",
     ],
     "<doubleStringChar>": [
-        "a", "b", " ", "1", "\\n", "\\t", "\\\"", "\\\\", "\\x41", "\\u0041",
+        "a", "b", " ", "1", "\\n", "\\r", "\\t", "\\b", "\\f", "\\v",
+        "\\0", "\\101", '\\"', "\\\\", "\\x41", "\\u0041", "\\u{41}",
     ],
     "<singleStringChars>": [
         "",
         "<singleStringChar><singleStringChars>",
     ],
     "<singleStringChar>": [
-        "a", "b", " ", "1", "\\n", "\\t", "\\'", "\\\\", "\\x41", "\\u0041",
+        "a", "b", " ", "1", "\\n", "\\r", "\\t", "\\b", "\\f", "\\v",
+        "\\0", "\\101", "\\'", "\\\\", "\\x41", "\\u0041", "\\u{41}",
     ],
 
     "<regularExpressionLiteral>": [
