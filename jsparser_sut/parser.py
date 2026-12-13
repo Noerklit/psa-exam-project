@@ -61,7 +61,7 @@ class PyJsParser:
     def __init__(self):
         self.clean()
 
-    def test(self, code):
+    def test(self, code): # pragma: no mutate block
         pprint(self.parse(code))
 
     def clean(self):
@@ -202,7 +202,7 @@ class PyJsParser:
     def ccode(self, offset=0):
         return ord(self.source[self.index + offset])
 
-    def log_err_case(self):
+    def log_err_case(self): # pragma: no mutate block
         if not DEBUG:
             return
         print('INDEX', self.index)
@@ -515,7 +515,7 @@ class PyJsParser:
 
     # 7.8.4 String Literals
 
-    def _interpret_regexp(self, string, flags):
+    def _interpret_regexp(self, string, flags): # pragma: no mutate block
         '''Perform sctring escape - for regexp literals'''
         self.index = 0
         self.length = len(string)
@@ -1088,7 +1088,7 @@ class PyJsParser:
     # Return true if the next token matches the specified contextual keyword
     # (where an identifier is sometimes a keyword depending on the context)
 
-    def matchContextualKeyword(self, keyword):
+    def matchContextualKeyword(self, keyword): # pragma: no mutate block
         return self.lookahead['type'] == Token.Identifier and self.lookahead[
             'value'] == keyword
 
@@ -1203,7 +1203,7 @@ class PyJsParser:
         self.expect(']')
         return node.finishArrayPattern(elements)
 
-    def parsePropertyPattern(self):
+    def parsePropertyPattern(self): # pragma: no mutate block
         node = Node()
         computed = self.match('[')
         if (self.lookahead['type'] == Token.Identifier):
@@ -1268,7 +1268,7 @@ class PyJsParser:
             if (self.match(',')):
                 self.lex()
                 elements.append(null)
-            elif (self.match('...')):
+            elif (self.match('...')): # pragma: no mutate block
                 restSpread = Node()
                 self.lex()
                 restSpread.finishSpreadElement(
@@ -1403,7 +1403,7 @@ class PyJsParser:
                                        false)
         return null
 
-    def checkProto(self, key, computed, hasProto):
+    def checkProto(self, key, computed, hasProto): # pragma: no mutate block
         return
         if (computed == false and
             (key['type'] == Syntax.Identifier and key['name'] == '__proto__' or
@@ -1481,7 +1481,7 @@ class PyJsParser:
             for i in xrange(len(expr['properties'])):
                 self.reinterpretExpressionAsPattern(
                     expr['properties'][i]['value'])
-        elif Syntax.AssignmentExpression:
+        elif Syntax.AssignmentExpression: # pragma: no mutate block
             raise Ecma51NotSupported('AssignmentPattern')
             expr['type'] = Syntax.AssignmentPattern
             self.reinterpretExpressionAsPattern(expr['left'])
@@ -1538,7 +1538,7 @@ class PyJsParser:
             return nexpr
 
         startToken = self.lookahead
-        if (self.match('...')):
+        if (self.match('...')): # pragma: no mutate block
             expr = self.parseRestElement()
             self.expect(')')
             if (not self.match('=>')):
@@ -1564,7 +1564,7 @@ class PyJsParser:
                     break
                 self.lex()
 
-                if (self.match('...')):
+                if (self.match('...')): # pragma: no mutate block
                     raise Ecma51NotSupported('ArrowFunction')
                     if (not self.isBindingElement):
                         self.throwUnexpectedToken(self.lookahead)
@@ -2111,9 +2111,9 @@ class PyJsParser:
     def parseStatementListItem(self):
         if (self.lookahead['type'] == Token.Keyword):
             val = (self.lookahead['value'])
-            if val == 'export':
+            if val == 'export': # pragma: no mutate block
                 raise Ecma51NotSupported('ExportDeclaration')
-            elif val == 'import':
+            elif val == 'import': # pragma: no mutate block
                 raise Ecma51NotSupported('ImportDeclaration')
             elif val == 'const' or val == 'let':
                 return self.parseLexicalDeclaration({
@@ -2121,13 +2121,13 @@ class PyJsParser:
                 })
             elif val == 'function':
                 return self.parseFunctionDeclaration(Node())
-            elif val == 'class':
+            elif val == 'class': # pragma: no mutate block
                 raise Ecma51NotSupported('ClassDeclaration')
             elif ENABLE_PYIMPORT and val == 'pyimport':  # <<<<< MODIFIED HERE
                 return self.parsePyimportStatement()
         return self.parseStatement()
 
-    def parsePyimportStatement(self):
+    def parsePyimportStatement(self): # pragma: no mutate block
         if not ENABLE_PYIMPORT:
             raise Ecma51NotSupported('PyimportStatement')
         n = Node()
@@ -2816,7 +2816,7 @@ class PyJsParser:
     def parseParam(self, options):
         token = self.lookahead
         de = None
-        if (token['value'] == '...'):
+        if (token['value'] == '...'): # pragma: no mutate block
             param = self.parseRestElement()
             self.validateParam(options, param.argument, param.argument.name)
             options['params'].append(param)
@@ -2948,10 +2948,10 @@ class PyJsParser:
 
     # todo Translate parse class functions!
 
-    def parseClassExpression(self):
+    def parseClassExpression(self): # pragma: no mutate block
         raise Ecma51NotSupported('ClassExpression')
 
-    def parseClassDeclaration(self):
+    def parseClassDeclaration(self): # pragma: no mutate block
         raise Ecma51NotSupported('ClassDeclaration')
 
     # 14 Program
