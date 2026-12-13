@@ -1,7 +1,7 @@
 import random
 import sys
 from pathlib import Path # For reading seeds and getting the mutated file
-
+from typing import Any
 
 import mutants.jsparser_sut as mutmut_jsparser_lib
 import jsparser_sut as original_jsparser_lib
@@ -81,7 +81,7 @@ def load_seeds(directory: str) -> list[str]:
     return seeds
 
 SEEDS = load_seeds("fuzzing_seeds/")
-TRIALS = 20
+TRIALS = 5000
 PRINT_DETAILS = False
 
 
@@ -158,14 +158,16 @@ def query_yes_no(question, default="yes"):
         else:
             sys.stdout.write("Please respond with 'yes' or 'no' " "(or 'y' or 'n').\n")
 
-def write_seedPop_to_dir(out_dir: str, seeds: list[str]):
+def write_seedPop_to_dir(out_dir: str, seeds: list[Any], limit: int) -> None:
     output_dir = Path(out_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
     print(out_dir)
     
-    for i in range(len(seeds)):
+    selected_seeds = seeds[-limit:] if limit > 0 else []
+    for i, seed in enumerate(selected_seeds):
+        content = seed.data if hasattr(seed, "data") else str(seed)
         with open(output_dir / f"seed_{i:03d}.js", "w", encoding="utf-8", newline="") as f:
-            f.write(seeds[i].data)
+            f.write(content)
     print(f"Seeds written to files in: {out_dir}")
 
 def write_survivors_to_file(out_path: Path, survivors: list[str]) -> None:
@@ -195,13 +197,13 @@ if __name__ == "__main__":
     seed_train_killed = killed_by_population(seed_obs, train)
     seed_test_killed = killed_by_population(seed_obs, test)
     
-    total_coverage = 1500
+    total_coverage = 1789
     def pct(cov) -> str:
         return f"{len(cov)}/{total_coverage} ({len(cov) / total_coverage * 100:.2f}%)" if total_coverage else "n/a"
     
     print("\n------------ Initial Seeds --------------")
     print("Number of SEEDS: ", len(SEEDS))
-    print(f"Initial seeds coverage : {pct(seed_cov)}")
+    print(f"Initial seeds coverage : {len(seed_cov)}")
     print(f"Training mutants killed by initial seeds: {len(seed_train_killed)} / {len(train)}")
     print(f"Testing mutants killed by initial seeds: {len(seed_test_killed)} / {len(test)}")
 
@@ -229,11 +231,15 @@ if __name__ == "__main__":
     # Collected coverage is a union of all we have seen throughout our trials
     collected_coverage = len(seed_cov | grey_cov | mut_cov)
     
+    print(f"Collected coverage: {collected_coverage}")
+    if collected_coverage > total_coverage:
+        total_coverage = collected_coverage
     
     # --------- Prints for GreyBoxFuzzer ---------
     print("\n------------ GreyBoxFuzzer --------------")
     print(f"GreyBox fuzzer coverage: {pct(grey_cov)}")
     print("Population size: ", len(fuzzer.population))
+    print("Total generated inputs :", len(fuzzer.inputs))
     print("Amount of unexpected crashes: ", len(crashes))
     print(f"Time it took to run: {greybox_fuzzer_elapsed:.2f}s")
     
@@ -248,10 +254,10 @@ if __name__ == "__main__":
     # --------- Prints for Mutation Guided Fuzzer ---------
     train_survivors = sorted(set(train) - fuzzer_mutation.all_killed)
     print("\n------------ MutationGuidedFuzzer --------------")
-    print("Number of mutants used for training:", len(train))
-    print("Total generated inputs :", len(fuzzer_mutation.inputs))
-    print("Population size  :", len(fuzzer_mutation.population))
     print(f"MutationGuided fuzzer coverage: {pct(mut_cov)}")
+    print("Population size  :", len(fuzzer_mutation.population))
+    print("Total generated inputs :", len(fuzzer_mutation.inputs))
+    print("Number of mutants used for training:", len(train))
     print("Mutants killed   :", len(fuzzer_mutation.all_killed), " out of ", len(train))
     print("Mutants NOT killed :", len(train_survivors))
     print(f"Time it took to run: {mutation_fuzzer_elapsed:.2f}s")
@@ -275,6 +281,8 @@ if __name__ == "__main__":
 
     # --------- Comparison between the two ---------
     t0 = time.perf_counter()
+    # grey_train_killed_set = killed_by_population(fuzzer.population, train) # Very expensive to do and is just extra information
+    # mut_train_killed_set = killed_by_population(fuzzer_mutation.population, train) # Info from this already exists in fuzzer_mutation.all_killed
     grey_test_killed_set = killed_by_population(fuzzer.population, test)
     mut_test_killed_set = killed_by_population(fuzzer_mutation.population, test)
     test_survivors = sorted(set(test) - mut_test_killed_set)
@@ -290,6 +298,8 @@ if __name__ == "__main__":
     print(f"Coverage for Initial Seeds: {len(seed_cov)}")
     print("Coverage for GreyBoxFuzzer: ", max(grey_curve) if grey_curve else len(grey_cov))
     print("Coverage for Mutation Guided Fuzzer: ", max(mut_curve) if mut_curve else len(mut_cov))
+    # print(f"Training mutants killed by GreyBoxFuzzer population: {len(grey_train_killed_set)} / {len(train)}")
+    # print(f"Training mutants killed by MutationGuidedFuzzer population: {len(mut_train_killed_set)} / {len(train)}")
     print(f"Test mutants killed by GreyBoxFuzzer population: {len(grey_test_killed_set)} / {len(test)}")
     print(f"Test mutants killed by MutationGuidedFuzzer population: {len(mut_test_killed_set)} / {len(test)}")
     print(f"Test evaluation time: {evaluation_elapsed:.2f}s")
@@ -311,6 +321,6 @@ if __name__ == "__main__":
         printSampleInputOutput(fuzzer_mutation.inputs, outcomes_mutation, 1)
         printSampleInputOutput(fuzzer_mutation.inputs, outcomes_mutation, range(4,6))
         
-    # write_seedPop_to_dir(out_dir="coverage_guided_fuzzed_seeds", seeds = fuzzer.population)
-    # write_seedPop_to_dir(out_dir="mutation_guided_fuzzed_seeds", seeds = fuzzer_mutation.population)
+    write_seedPop_to_dir(out_dir="coverage_guided_fuzzed_seeds", seeds = fuzzer.population, limit=10)
+    write_seedPop_to_dir(out_dir="mutation_guided_fuzzed_seeds", seeds = fuzzer_mutation.population, limit=10)
 
