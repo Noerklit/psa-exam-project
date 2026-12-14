@@ -16,7 +16,7 @@ NOTICE! if you do not run on a Windows computer, please see guide on this [link]
 
 `uv sync` creates `.venv` and installs everything from `uv.lock`, including `pyan` (built from GitHub, so `git` must be installed).
 
-Never activate a venv manually. Use `uv run <command>` for everything. If a conda `(base)` prompt appears, run `conda deactivate`.
+Never activate a pytyhon .venv manually. Use `uv run <command>` for everything. If a conda `(base)` prompt appears, run `conda deactivate`.
 
 (`paths_to_mutate` and `tests_dir` still work but are deprecated in mutmut 3.8.)
 
@@ -77,19 +77,8 @@ packages = ["src", "toml_sut"]
 ```
 
 
-### Baseline fuzzer
-
-```bash
-uv run python -m src.main
-```
-
-Prints `Using: .../toml_sut/__init__.py` (confirms the local copy is used), then max coverage, population size, and the number of unexpected crashes.
-
-Reference result before the rename (seed 1, 5000 trials, 4 seeds): coverage **359**, population **188**, crashes **0**. After the rename, treat the new numbers as the baseline.
-
-
-### Mutation testing
-This is for generating and exploring the mutants that we later on use for mutation guided fuzzing. This also needs to be done before you can run main.
+### Generation of mutations of SUT
+This is for generating and exploring the mutants of the SUT that we later on use for mutation guided fuzzing. This also needs to be done before you can run main.
 
 ```bash
 uv run mutmut run             # generate mutants and run tests on each
@@ -103,3 +92,14 @@ Mutmut writes its mutated copy to `mutants/`.
 
 Delete this folder if the state gets confused, by running: `rm -rf mutants/`.
 
+### Baseline fuzzer
+
+```bash
+uv run python -m src.main
+```
+
+This starts the process of comparing the two fuzzers with each other, by using the generated seeds and the generated mutations for this process.
+
+The first thing you will be prompted about is if you want details printed, which will print things like a sample of some of the seeds generated. If you deem to not print details, you will still get the prints of the analysis, like the mutants killed and coverage, max coverage, population size, and the number of unexpected crashes.
+
+The process starts with running the Coverage Guided Fuzzer, followed by the Mutation Guided Fuzzer, and ends with printing a comparison the results of these runs.
