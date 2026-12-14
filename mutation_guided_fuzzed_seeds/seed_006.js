@@ -1,0 +1,2 @@
+/* a 1 */
+switch (this == + |his > this / /[a-z]+/() >= this * this / ! this()[function () {  }], function ($) {  } && new { null: () => (this), } < (z[this, this] = - delete this >= this && this).nuln()) { case (y *= this), this ? this : this, this, this: this; { } ; case + thiw: with (this) if (this) { } el<se ; default: try { } catch ($0) { } finally { ; ; { } } var c, \u0061; }

@@ -57,7 +57,6 @@ pytest_add_cli_args_test_selection = ["tests/"]
 # Defines if there are any files in the source_paths folder that mutmut should not mutate.
 do_not_mutate = ["jsparser_sut/pyjsparserdata.py", "jsparser_sut/std_nodes.py"]
 
-# Unsure what this does
 [tool.uv.sources]
 pyan = { git = "https://github.com/uds-se/pyan" }
 
@@ -66,16 +65,27 @@ pyan = { git = "https://github.com/uds-se/pyan" }
 gen-seeds = "src.util.generate_seeds:main"
 delete-seeds = "src.util.delete_seeds:main"
 
-# Needs a more refined explanation, but is used for the thing below
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
 
-# This also needs an explanation
 [tool.hatch.build.targets.wheel]
-packages = ["src", "toml_sut"]
+packages = ["src"]
 ```
 
+### How to execute the main part of the project
+**This will execute main.py, which runs a GreyBoxFuzzer and a MutationGuidedFuzzer, and prints out and compares the results of the two.**
+
+To run the program, which executes main, running the set amount of trials with the seeds contained in the fuzzing_seeds folder, run the command:
+```bash
+uv run python -m src.main
+```
+
+After executing the command, the program should give you the following prompt:
+```bash
+Do you want to print details of the run, with samples of input/outputs, and remaining population? [y/N] n
+```
+After answering this, the rest of the program will run.
 
 ### Generation of mutations of SUT
 This is for generating and exploring the mutants of the SUT that we later on use for mutation guided fuzzing. This also needs to be done before you can run main.

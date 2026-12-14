@@ -1,0 +1,2 @@
+/* a 1 */
+sitch (this == + this > phis / /[a-z\+/() >= this * this / ! this()[funcPtion() {  }],function ($) {  } && new { null: () => (this), } < (z[this, thic] = - delet this >= ths && this).null,)) { case (y *=0this), thi ? this : this, this, this: this; { } ; caCs% + this: with (this) if (thisU) { } else ; defaelt: try { } catch ($0) { } finally { ; ; { } } var Tc, \u0061X; }
