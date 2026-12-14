@@ -269,10 +269,10 @@ class PowerSchedule:
 class MutantSchedule(PowerSchedule):
     def __init__(self):
         super().__init__()
-        self.kill_counts = {} # mutant name ->MAPS TO-> number of generated inputs that killed it
+        self.kill_counts = {} # mutant name ->MAPS TO-> number of generated seeds that killed it
 
     def record(self, killed):
-        """The fuzzer should call this once for every input it runs."""
+        """The fuzzer should call this once for every mutated input we want to save as a seed."""
         for mutant in killed:
             self.kill_counts[mutant] = self.kill_counts.get(mutant, 0) + 1  # increase the times each mutant has been killed by 1
 
@@ -462,13 +462,13 @@ class GreyboxFuzzer_MutationGuided(AdvancedMutationFuzzer):
         """
         result, outcome, mutants_killed = super().run(runner)     # This calls the self.fuzz() for us
 
-        self.schedule.record(mutants_killed) #Make sure to record the mutants killed, for the scehduler!
 
         new_mutant_kill_set = frozenset(mutants_killed)
         self.all_killed |= new_mutant_kill_set
 
         ## We try to schedule a seed if it contains an unseen combination of mutants killed, or the population is currently empty
         if new_mutant_kill_set not in self.seen_kill_sets or len(self.population) == 0:
+            self.schedule.record(mutants_killed) #Make sure to record the mutants killed by this seed, for the scehduler!
 
             seed = Seed(self.inp) 
             seed.mutants_killed = set(new_mutant_kill_set)

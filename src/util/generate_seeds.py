@@ -31,6 +31,7 @@ def gen_seeds(out_dir: str, num_seeds: int, grammar: dict[str, Any] | None, min_
   seeds: list[str] = []
   seen: set[str] = set()
   tried = 0
+  rejected = 0
   while len(seeds) < num_seeds and tried < 50000:
     tried += 1
     string = fuzzer.fuzz()
@@ -38,12 +39,14 @@ def gen_seeds(out_dir: str, num_seeds: int, grammar: dict[str, Any] | None, min_
       continue
     try:
       parse(string)
-    except JsSyntaxError:
+    except (JsSyntaxError, AttributeError):
+      rejected += 1
       continue
     
     seen.add(string)
     seeds.append(string)
-  
+    print(f"Length of seeds: {len(seeds)}")
+    print(f"Amount of rejected seeds: {rejected}")
   if out_dir:
     write_seeds_to_dir(out_dir, num_seeds, seeds)
   return seeds
@@ -67,7 +70,7 @@ def write_seeds_to_dir(out_dir: str, num_seeds: int, seeds: list[str]):
   print(f"Seeds written to files in: {out_dir}")
   
 def main():
-  gen_seeds(out_dir="fuzzing_seeds", num_seeds=10, grammar=es5_grammar, min_nonterminals=2, max_nonterminals=5, rng_seed=1)
+  gen_seeds(out_dir="fuzzing_seeds", num_seeds=50, grammar=es5_grammar, min_nonterminals=2, max_nonterminals=40, rng_seed=1)
 
 if __name__ == "__main__":
   main()
