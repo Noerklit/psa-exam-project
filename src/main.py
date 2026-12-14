@@ -197,7 +197,7 @@ if __name__ == "__main__":
     seed_train_killed = killed_by_population(seed_obs, train)
     seed_test_killed = killed_by_population(seed_obs, test)
     
-    total_coverage = 1789
+    total_coverage = 1500
     def pct(cov) -> str:
         return f"{len(cov)}/{total_coverage} ({len(cov) / total_coverage * 100:.2f}%)" if total_coverage else "n/a"
     
