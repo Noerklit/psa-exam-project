@@ -81,7 +81,7 @@ def load_seeds(directory: str) -> list[str]:
     return seeds
 
 SEEDS = load_seeds("fuzzing_seeds/")
-TRIALS = 5
+TRIALS = 5000
 PRINT_DETAILS = False
 
 
