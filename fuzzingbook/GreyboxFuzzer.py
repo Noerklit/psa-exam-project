@@ -307,7 +307,7 @@ if __name__ == '__main__':
 
 
 
-from .MutationFuzzer import FunctionCoverageRunner, http_program
+from .MutationFuzzer import FunctionCoverageRunner, MutationGuidedRunner, http_program
 
 def crashme(s: str) -> None:
     if len(s) > 0 and s[0] == 'b':
@@ -449,13 +449,14 @@ class GreyboxFuzzer_MutationGuided(AdvancedMutationFuzzer):
     
     def reset(self):
         super().reset()
-        self.killed_so_far = set()
+        self.seen_kill_sets = set()
+        self.all_killed = set()
         self.population = []
         
-    def run(self, runner) -> Tuple[Any, str]:
+    def run(self, runner: MutationGuidedRunner) -> Tuple[Any, str]:
         """
         Should take whatever the runner returns and if the given input results
-        in more mutants killed than current max_mutants_killed
+        in a new combination of mutants killed (i.e this input has a kill set of mutants, that no other seed has)
         we add the input to our population 
         (The runner for this needs to be defined as well)    
         """
@@ -463,17 +464,18 @@ class GreyboxFuzzer_MutationGuided(AdvancedMutationFuzzer):
 
         self.schedule.record(mutants_killed) #Make sure to record the mutants killed, for the scehduler!
 
-        kills_of_mutant = frozenset(mutants_killed)
+        new_mutant_kill_set = frozenset(mutants_killed)
+        self.all_killed |= new_mutant_kill_set
 
-        ## We try to scehdule a seed if it kills an unkilled mutant, or the population is currently empty
-        if (kills_of_mutant not in self.killed_so_far) or len(self.population) == 0:
+        ## We try to schedule a seed if it contains an unseen combination of mutants killed, or the population is currently empty
+        if new_mutant_kill_set not in self.seen_kill_sets or len(self.population) == 0:
 
-            self.killed_so_far.add(kills_of_mutant) ## add the mutants killed by this seed to the count, so no duplicates.
-
-            # Adding this seed to the population
             seed = Seed(self.inp) 
-            seed.mutants_killed = mutants_killed
+            seed.mutants_killed = set(new_mutant_kill_set)
+            self.seen_kill_sets.add(new_mutant_kill_set) ## add the mutants killed by this seed to the count, so no duplicates.
+            # Adding this seed to the population
             self.population.append(seed)
+
             
         return (result, outcome)
         

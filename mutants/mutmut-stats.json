@@ -1,272 +1,272 @@
 {
     "tests_by_mangled_function_name": {
+        "jsparser_sut.parser.x\u01c1PyJsParser\u01c1matchKeyword": [
+            "tests/test_jsparser.py::test_if_for",
+            "tests/test_jsparser.py::test_function",
+            "tests/test_jsparser.py::test_var"
+        ],
+        "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parsePrimaryExpression": [
+            "tests/test_jsparser.py::test_if_for",
+            "tests/test_jsparser.py::test_function",
+            "tests/test_jsparser.py::test_var"
+        ],
         "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseLeftHandSideExpressionAllowCall": [
-            "tests/test_jsparser.py::test_var",
+            "tests/test_jsparser.py::test_if_for",
             "tests/test_jsparser.py::test_function",
-            "tests/test_jsparser.py::test_if_for"
-        ],
-        "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseEmptyStatement": [
-            "tests/test_jsparser.py::test_var",
-            "tests/test_jsparser.py::test_function",
-            "tests/test_jsparser.py::test_if_for"
-        ],
-        "jsparser_sut.parser.x\u01c1PyJsParser\u01c1expectKeyword": [
-            "tests/test_jsparser.py::test_invalid",
-            "tests/test_jsparser.py::test_var",
-            "tests/test_jsparser.py::test_function",
-            "tests/test_jsparser.py::test_if_for"
-        ],
-        "jsparser_sut.parser.x\u01c1PyJsParser\u01c1scanNumericLiteral": [
-            "tests/test_jsparser.py::test_var",
-            "tests/test_jsparser.py::test_function",
-            "tests/test_jsparser.py::test_if_for"
-        ],
-        "jsparser_sut.parser.x\u01c1PyJsParser\u01c1getIdentifier": [
-            "tests/test_jsparser.py::test_invalid",
-            "tests/test_jsparser.py::test_var",
-            "tests/test_jsparser.py::test_function",
-            "tests/test_jsparser.py::test_if_for"
-        ],
-        "jsparser_sut.parser.x\u01c1PyJsParser\u01c1lex": [
-            "tests/test_jsparser.py::test_invalid",
-            "tests/test_jsparser.py::test_var",
-            "tests/test_jsparser.py::test_function",
-            "tests/test_jsparser.py::test_if_for"
-        ],
-        "jsparser_sut.parser.x\u01c1PyJsParser\u01c1binaryPrecedence": [
-            "tests/test_jsparser.py::test_var",
-            "tests/test_jsparser.py::test_function",
-            "tests/test_jsparser.py::test_if_for"
+            "tests/test_jsparser.py::test_var"
         ],
         "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseStatement": [
             "tests/test_jsparser.py::test_invalid",
-            "tests/test_jsparser.py::test_var",
+            "tests/test_jsparser.py::test_if_for",
             "tests/test_jsparser.py::test_function",
-            "tests/test_jsparser.py::test_if_for"
+            "tests/test_jsparser.py::test_var"
         ],
-        "jsparser_sut.parser.x\u01c1PyJsParser\u01c1matchKeyword": [
-            "tests/test_jsparser.py::test_var",
+        "jsparser_sut.parser.x\u01c1PyJsParser\u01c1binaryPrecedence": [
+            "tests/test_jsparser.py::test_if_for",
             "tests/test_jsparser.py::test_function",
-            "tests/test_jsparser.py::test_if_for"
+            "tests/test_jsparser.py::test_var"
         ],
-        "jsparser_sut.parser.x\u01c1PyJsParser\u01c1matchAssign": [
-            "tests/test_jsparser.py::test_var",
-            "tests/test_jsparser.py::test_function",
-            "tests/test_jsparser.py::test_if_for"
-        ],
-        "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parsePrimaryExpression": [
-            "tests/test_jsparser.py::test_var",
-            "tests/test_jsparser.py::test_function",
-            "tests/test_jsparser.py::test_if_for"
-        ],
-        "jsparser_sut.parser.x\u01c1PyJsParser\u01c1scanPunctuator": [
+        "jsparser_sut.parser.x_parse": [
             "tests/test_jsparser.py::test_invalid",
-            "tests/test_jsparser.py::test_var",
+            "tests/test_jsparser.py::test_if_for",
             "tests/test_jsparser.py::test_function",
-            "tests/test_jsparser.py::test_if_for"
+            "tests/test_jsparser.py::test_var"
         ],
-        "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseVariableDeclarationList": [
+        "jsparser_sut.parser.x\u01c1PyJsParser\u01c1isolateCoverGrammar": [
+            "tests/test_jsparser.py::test_if_for",
+            "tests/test_jsparser.py::test_function",
+            "tests/test_jsparser.py::test_var"
+        ],
+        "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseUnaryExpression": [
+            "tests/test_jsparser.py::test_if_for",
+            "tests/test_jsparser.py::test_function",
+            "tests/test_jsparser.py::test_var"
+        ],
+        "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseAssignmentExpression": [
+            "tests/test_jsparser.py::test_if_for",
+            "tests/test_jsparser.py::test_function",
+            "tests/test_jsparser.py::test_var"
+        ],
+        "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseBinaryExpression": [
+            "tests/test_jsparser.py::test_if_for",
+            "tests/test_jsparser.py::test_function",
+            "tests/test_jsparser.py::test_var"
+        ],
+        "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseConditionalExpression": [
+            "tests/test_jsparser.py::test_if_for",
+            "tests/test_jsparser.py::test_function",
+            "tests/test_jsparser.py::test_var"
+        ],
+        "jsparser_sut.parser.x\u01c1PyJsParser\u01c1substr": [
             "tests/test_jsparser.py::test_invalid",
-            "tests/test_jsparser.py::test_var",
-            "tests/test_jsparser.py::test_if_for"
+            "tests/test_jsparser.py::test_if_for",
+            "tests/test_jsparser.py::test_function",
+            "tests/test_jsparser.py::test_var"
         ],
-        "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseVariableDeclaration": [
+        "jsparser_sut.parser.x\u01c1PyJsParser\u01c1getIdentifier": [
             "tests/test_jsparser.py::test_invalid",
-            "tests/test_jsparser.py::test_var",
-            "tests/test_jsparser.py::test_if_for"
-        ],
-        "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parsePattern": [
-            "tests/test_jsparser.py::test_invalid",
-            "tests/test_jsparser.py::test_var",
+            "tests/test_jsparser.py::test_if_for",
             "tests/test_jsparser.py::test_function",
-            "tests/test_jsparser.py::test_if_for"
+            "tests/test_jsparser.py::test_var"
         ],
-        "jsparser_sut.parser.x\u01c1PyJsParser\u01c1expect": [
-            "tests/test_jsparser.py::test_var",
+        "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseVariableIdentifier": [
+            "tests/test_jsparser.py::test_if_for",
             "tests/test_jsparser.py::test_function",
-            "tests/test_jsparser.py::test_if_for"
-        ],
-        "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parsePostfixExpression": [
-            "tests/test_jsparser.py::test_var",
-            "tests/test_jsparser.py::test_function",
-            "tests/test_jsparser.py::test_if_for"
+            "tests/test_jsparser.py::test_var"
         ],
         "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseProgram": [
             "tests/test_jsparser.py::test_invalid",
-            "tests/test_jsparser.py::test_var",
+            "tests/test_jsparser.py::test_if_for",
             "tests/test_jsparser.py::test_function",
-            "tests/test_jsparser.py::test_if_for"
-        ],
-        "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseBinaryExpression": [
-            "tests/test_jsparser.py::test_var",
-            "tests/test_jsparser.py::test_function",
-            "tests/test_jsparser.py::test_if_for"
-        ],
-        "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseStatementListItem": [
-            "tests/test_jsparser.py::test_invalid",
-            "tests/test_jsparser.py::test_var",
-            "tests/test_jsparser.py::test_function",
-            "tests/test_jsparser.py::test_if_for"
-        ],
-        "jsparser_sut.parser.x\u01c1PyJsParser\u01c1at": [
-            "tests/test_jsparser.py::test_var",
-            "tests/test_jsparser.py::test_function",
-            "tests/test_jsparser.py::test_if_for"
-        ],
-        "jsparser_sut.parser.x\u01c1PyJsParser\u01c1inheritCoverGrammar": [
-            "tests/test_jsparser.py::test_var",
-            "tests/test_jsparser.py::test_function",
-            "tests/test_jsparser.py::test_if_for"
-        ],
-        "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parse": [
-            "tests/test_jsparser.py::test_invalid",
-            "tests/test_jsparser.py::test_var",
-            "tests/test_jsparser.py::test_function",
-            "tests/test_jsparser.py::test_if_for"
+            "tests/test_jsparser.py::test_var"
         ],
         "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseVariableStatement": [
             "tests/test_jsparser.py::test_invalid",
             "tests/test_jsparser.py::test_var"
         ],
-        "jsparser_sut.parser.x\u01c1PyJsParser\u01c1match": [
+        "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseStatementListItem": [
             "tests/test_jsparser.py::test_invalid",
-            "tests/test_jsparser.py::test_var",
+            "tests/test_jsparser.py::test_if_for",
             "tests/test_jsparser.py::test_function",
-            "tests/test_jsparser.py::test_if_for"
+            "tests/test_jsparser.py::test_var"
         ],
-        "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseUnaryExpression": [
-            "tests/test_jsparser.py::test_var",
+        "jsparser_sut.parser.x\u01c1PyJsParser\u01c1scanPunctuator": [
+            "tests/test_jsparser.py::test_invalid",
+            "tests/test_jsparser.py::test_if_for",
             "tests/test_jsparser.py::test_function",
-            "tests/test_jsparser.py::test_if_for"
+            "tests/test_jsparser.py::test_var"
+        ],
+        "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parsePattern": [
+            "tests/test_jsparser.py::test_invalid",
+            "tests/test_jsparser.py::test_if_for",
+            "tests/test_jsparser.py::test_function",
+            "tests/test_jsparser.py::test_var"
+        ],
+        "jsparser_sut.parser.x\u01c1PyJsParser\u01c1at": [
+            "tests/test_jsparser.py::test_if_for",
+            "tests/test_jsparser.py::test_function",
+            "tests/test_jsparser.py::test_var"
+        ],
+        "jsparser_sut.parser.x\u01c1PyJsParser\u01c1scanNumericLiteral": [
+            "tests/test_jsparser.py::test_if_for",
+            "tests/test_jsparser.py::test_function",
+            "tests/test_jsparser.py::test_var"
+        ],
+        "jsparser_sut.parser.x\u01c1PyJsParser\u01c1consumeSemicolon": [
+            "tests/test_jsparser.py::test_if_for",
+            "tests/test_jsparser.py::test_function",
+            "tests/test_jsparser.py::test_var"
+        ],
+        "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseVariableDeclaration": [
+            "tests/test_jsparser.py::test_invalid",
+            "tests/test_jsparser.py::test_if_for",
+            "tests/test_jsparser.py::test_var"
         ],
         "jsparser_sut.parser.x\u01c1PyJsParser\u01c1peek": [
             "tests/test_jsparser.py::test_invalid",
-            "tests/test_jsparser.py::test_var",
+            "tests/test_jsparser.py::test_if_for",
             "tests/test_jsparser.py::test_function",
-            "tests/test_jsparser.py::test_if_for"
+            "tests/test_jsparser.py::test_var"
         ],
-        "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseConditionalExpression": [
-            "tests/test_jsparser.py::test_var",
+        "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseEmptyStatement": [
+            "tests/test_jsparser.py::test_if_for",
             "tests/test_jsparser.py::test_function",
-            "tests/test_jsparser.py::test_if_for"
+            "tests/test_jsparser.py::test_var"
         ],
-        "jsparser_sut.parser.x\u01c1PyJsParser\u01c1substr": [
-            "tests/test_jsparser.py::test_invalid",
-            "tests/test_jsparser.py::test_var",
+        "jsparser_sut.parser.x\u01c1PyJsParser\u01c1expect": [
+            "tests/test_jsparser.py::test_if_for",
             "tests/test_jsparser.py::test_function",
-            "tests/test_jsparser.py::test_if_for"
+            "tests/test_jsparser.py::test_var"
         ],
         "jsparser_sut.parser.x\u01c1PyJsParser\u01c1skipSingleLineComment": [
-            "tests/test_jsparser.py::test_var",
+            "tests/test_jsparser.py::test_if_for",
             "tests/test_jsparser.py::test_function",
-            "tests/test_jsparser.py::test_if_for"
+            "tests/test_jsparser.py::test_var"
         ],
-        "jsparser_sut.parser.x\u01c1PyJsParser\u01c1clean": [
+        "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseVariableDeclarationList": [
             "tests/test_jsparser.py::test_invalid",
-            "tests/test_jsparser.py::test_var",
-            "tests/test_jsparser.py::test_function",
-            "tests/test_jsparser.py::test_if_for"
-        ],
-        "jsparser_sut.parser.x_parse": [
-            "tests/test_jsparser.py::test_invalid",
-            "tests/test_jsparser.py::test_var",
-            "tests/test_jsparser.py::test_function",
-            "tests/test_jsparser.py::test_if_for"
+            "tests/test_jsparser.py::test_if_for",
+            "tests/test_jsparser.py::test_var"
         ],
         "jsparser_sut.parser.x\u01c1PyJsParser\u01c1ccode": [
             "tests/test_jsparser.py::test_invalid",
-            "tests/test_jsparser.py::test_var",
+            "tests/test_jsparser.py::test_if_for",
             "tests/test_jsparser.py::test_function",
-            "tests/test_jsparser.py::test_if_for"
+            "tests/test_jsparser.py::test_var"
         ],
-        "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseScriptBody": [
-            "tests/test_jsparser.py::test_invalid",
-            "tests/test_jsparser.py::test_var",
+        "jsparser_sut.parser.x\u01c1PyJsParser\u01c1matchAssign": [
+            "tests/test_jsparser.py::test_if_for",
             "tests/test_jsparser.py::test_function",
-            "tests/test_jsparser.py::test_if_for"
-        ],
-        "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseAssignmentExpression": [
-            "tests/test_jsparser.py::test_var",
-            "tests/test_jsparser.py::test_function",
-            "tests/test_jsparser.py::test_if_for"
-        ],
-        "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseVariableIdentifier": [
-            "tests/test_jsparser.py::test_var",
-            "tests/test_jsparser.py::test_function",
-            "tests/test_jsparser.py::test_if_for"
-        ],
-        "jsparser_sut.parser.x\u01c1PyJsParser\u01c1skipComment": [
-            "tests/test_jsparser.py::test_invalid",
-            "tests/test_jsparser.py::test_var",
-            "tests/test_jsparser.py::test_function",
-            "tests/test_jsparser.py::test_if_for"
-        ],
-        "jsparser_sut.parser.x\u01c1PyJsParser\u01c1consumeSemicolon": [
-            "tests/test_jsparser.py::test_var",
-            "tests/test_jsparser.py::test_function",
-            "tests/test_jsparser.py::test_if_for"
+            "tests/test_jsparser.py::test_var"
         ],
         "jsparser_sut.parser.x\u01c1PyJsParser\u01c1scanIdentifier": [
             "tests/test_jsparser.py::test_invalid",
-            "tests/test_jsparser.py::test_var",
+            "tests/test_jsparser.py::test_if_for",
             "tests/test_jsparser.py::test_function",
-            "tests/test_jsparser.py::test_if_for"
+            "tests/test_jsparser.py::test_var"
+        ],
+        "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parsePostfixExpression": [
+            "tests/test_jsparser.py::test_if_for",
+            "tests/test_jsparser.py::test_function",
+            "tests/test_jsparser.py::test_var"
+        ],
+        "jsparser_sut.parser.x\u01c1PyJsParser\u01c1clean": [
+            "tests/test_jsparser.py::test_invalid",
+            "tests/test_jsparser.py::test_if_for",
+            "tests/test_jsparser.py::test_function",
+            "tests/test_jsparser.py::test_var"
         ],
         "jsparser_sut.parser.x\u01c1PyJsParser\u01c1advance": [
             "tests/test_jsparser.py::test_invalid",
-            "tests/test_jsparser.py::test_var",
+            "tests/test_jsparser.py::test_if_for",
             "tests/test_jsparser.py::test_function",
-            "tests/test_jsparser.py::test_if_for"
+            "tests/test_jsparser.py::test_var"
         ],
-        "jsparser_sut.parser.x\u01c1PyJsParser\u01c1isolateCoverGrammar": [
-            "tests/test_jsparser.py::test_var",
+        "jsparser_sut.parser.x\u01c1PyJsParser\u01c1inheritCoverGrammar": [
+            "tests/test_jsparser.py::test_if_for",
             "tests/test_jsparser.py::test_function",
-            "tests/test_jsparser.py::test_if_for"
+            "tests/test_jsparser.py::test_var"
         ],
-        "jsparser_sut.parser.x\u01c1PyJsParser\u01c1validateParam": [
-            "tests/test_jsparser.py::test_function"
-        ],
-        "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parsePatternWithDefault": [
-            "tests/test_jsparser.py::test_function"
-        ],
-        "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseExpression": [
+        "jsparser_sut.parser.x\u01c1PyJsParser\u01c1match": [
+            "tests/test_jsparser.py::test_invalid",
+            "tests/test_jsparser.py::test_if_for",
             "tests/test_jsparser.py::test_function",
-            "tests/test_jsparser.py::test_if_for"
+            "tests/test_jsparser.py::test_var"
         ],
-        "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseParam": [
+        "jsparser_sut.parser.x\u01c1PyJsParser\u01c1lex": [
+            "tests/test_jsparser.py::test_invalid",
+            "tests/test_jsparser.py::test_if_for",
+            "tests/test_jsparser.py::test_function",
+            "tests/test_jsparser.py::test_var"
+        ],
+        "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parse": [
+            "tests/test_jsparser.py::test_invalid",
+            "tests/test_jsparser.py::test_if_for",
+            "tests/test_jsparser.py::test_function",
+            "tests/test_jsparser.py::test_var"
+        ],
+        "jsparser_sut.parser.x\u01c1PyJsParser\u01c1expectKeyword": [
+            "tests/test_jsparser.py::test_invalid",
+            "tests/test_jsparser.py::test_if_for",
+            "tests/test_jsparser.py::test_function",
+            "tests/test_jsparser.py::test_var"
+        ],
+        "jsparser_sut.parser.x\u01c1PyJsParser\u01c1skipComment": [
+            "tests/test_jsparser.py::test_invalid",
+            "tests/test_jsparser.py::test_if_for",
+            "tests/test_jsparser.py::test_function",
+            "tests/test_jsparser.py::test_var"
+        ],
+        "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseScriptBody": [
+            "tests/test_jsparser.py::test_invalid",
+            "tests/test_jsparser.py::test_if_for",
+            "tests/test_jsparser.py::test_function",
+            "tests/test_jsparser.py::test_var"
+        ],
+        "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseParams": [
             "tests/test_jsparser.py::test_function"
         ],
         "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseFunctionDeclaration": [
             "tests/test_jsparser.py::test_function"
         ],
-        "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseParams": [
+        "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseFunctionSourceElements": [
+            "tests/test_jsparser.py::test_function"
+        ],
+        "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parsePatternWithDefault": [
+            "tests/test_jsparser.py::test_function"
+        ],
+        "jsparser_sut.parser.x\u01c1PyJsParser\u01c1validateParam": [
             "tests/test_jsparser.py::test_function"
         ],
         "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseReturnStatement": [
             "tests/test_jsparser.py::test_function"
         ],
-        "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseFunctionSourceElements": [
+        "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseExpression": [
+            "tests/test_jsparser.py::test_if_for",
             "tests/test_jsparser.py::test_function"
         ],
+        "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseParam": [
+            "tests/test_jsparser.py::test_function"
+        ],
+        "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseBlock": [
+            "tests/test_jsparser.py::test_if_for"
+        ],
         "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseStatementList": [
-            "tests/test_jsparser.py::test_if_for"
-        ],
-        "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseArguments": [
-            "tests/test_jsparser.py::test_if_for"
-        ],
-        "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseIfStatement": [
             "tests/test_jsparser.py::test_if_for"
         ],
         "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseForStatement": [
             "tests/test_jsparser.py::test_if_for"
         ],
-        "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseBlock": [
+        "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseIfStatement": [
             "tests/test_jsparser.py::test_if_for"
         ],
-        "jsparser_sut.parser.x\u01c1PyJsParser\u01c1createError": [
-            "tests/test_jsparser.py::test_invalid"
+        "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseArguments": [
+            "tests/test_jsparser.py::test_if_for"
         ],
         "jsparser_sut.parser.x\u01c1PyJsParser\u01c1throwUnexpectedToken": [
+            "tests/test_jsparser.py::test_invalid"
+        ],
+        "jsparser_sut.parser.x\u01c1PyJsParser\u01c1createError": [
             "tests/test_jsparser.py::test_invalid"
         ],
         "jsparser_sut.parser.x\u01c1PyJsParser\u01c1unexpectedTokenError": [
@@ -274,12 +274,12 @@
         ]
     },
     "duration_by_test": {
-        "tests/test_jsparser.py::test_var": 0.002671999999847685,
-        "tests/test_jsparser.py::test_function": 0.005673085000125866,
-        "tests/test_jsparser.py::test_if_for": 0.0132019659999969,
-        "tests/test_jsparser.py::test_invalid": 0.001120175000096424
+        "tests/test_jsparser.py::test_var": 0.0006375929951900616,
+        "tests/test_jsparser.py::test_function": 0.0007708470075158402,
+        "tests/test_jsparser.py::test_if_for": 0.0016050440026447177,
+        "tests/test_jsparser.py::test_invalid": 0.00027093500830233097
     },
-    "stats_time": 4.069156,
+    "stats_time": 0.9492125999999999,
     "function_hashes": {
         "jsparser_sut.parser.x\u01c1PyJsParser\u01c1test": "3bf38db060e2",
         "jsparser_sut.parser.x\u01c1PyJsParser\u01c1clean": "9b4077d9051a",
@@ -427,8 +427,8 @@
             "jsparser_sut.parser.x\u01c1PyJsParser\u01c1peek"
         ],
         "jsparser_sut.parser.x\u01c1PyJsParser\u01c1ccode": [
-            "jsparser_sut.parser.x\u01c1PyJsParser\u01c1scanNumericLiteral",
             "jsparser_sut.parser.x\u01c1PyJsParser\u01c1getIdentifier",
+            "jsparser_sut.parser.x\u01c1PyJsParser\u01c1scanNumericLiteral",
             "jsparser_sut.parser.x\u01c1PyJsParser\u01c1scanIdentifier",
             "jsparser_sut.parser.x\u01c1PyJsParser\u01c1advance"
         ],
@@ -442,51 +442,51 @@
             "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseProgram"
         ],
         "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseStatementListItem": [
-            "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseScriptBody",
             "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseStatementList",
-            "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseFunctionSourceElements"
+            "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseFunctionSourceElements",
+            "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseScriptBody"
         ],
         "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseStatement": [
-            "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseStatementListItem",
             "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseIfStatement",
+            "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseStatementListItem",
             "jsparser_sut.parser.x\u01c1PyJsParser\u01c1isolateCoverGrammar"
         ],
         "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseVariableStatement": [
             "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseStatement"
         ],
         "jsparser_sut.parser.x\u01c1PyJsParser\u01c1expectKeyword": [
-            "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseForStatement",
-            "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseIfStatement",
+            "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseReturnStatement",
             "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseVariableStatement",
             "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseFunctionDeclaration",
-            "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseReturnStatement"
+            "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseForStatement",
+            "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseIfStatement"
         ],
         "jsparser_sut.parser.x\u01c1PyJsParser\u01c1lex": [
-            "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseVariableIdentifier",
-            "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseBinaryExpression",
             "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parsePrimaryExpression",
-            "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseIfStatement",
+            "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parsePostfixExpression",
+            "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseVariableIdentifier",
             "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseForStatement",
-            "jsparser_sut.parser.x\u01c1PyJsParser\u01c1expectKeyword",
-            "jsparser_sut.parser.x\u01c1PyJsParser\u01c1consumeSemicolon",
-            "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseVariableDeclaration",
             "jsparser_sut.parser.x\u01c1PyJsParser\u01c1expect",
-            "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parsePostfixExpression"
+            "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseIfStatement",
+            "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseBinaryExpression",
+            "jsparser_sut.parser.x\u01c1PyJsParser\u01c1consumeSemicolon",
+            "jsparser_sut.parser.x\u01c1PyJsParser\u01c1expectKeyword",
+            "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseVariableDeclaration"
         ],
         "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseVariableDeclarationList": [
-            "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseForStatement",
-            "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseVariableStatement"
+            "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseVariableStatement",
+            "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseForStatement"
         ],
         "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseVariableDeclaration": [
             "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseVariableDeclarationList"
         ],
         "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parsePattern": [
-            "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parsePatternWithDefault",
-            "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseVariableDeclaration"
+            "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseVariableDeclaration",
+            "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parsePatternWithDefault"
         ],
         "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseVariableIdentifier": [
-            "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseFunctionDeclaration",
-            "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parsePattern"
+            "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parsePattern",
+            "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseFunctionDeclaration"
         ],
         "jsparser_sut.parser.x\u01c1PyJsParser\u01c1scanPunctuator": [
             "jsparser_sut.parser.x\u01c1PyJsParser\u01c1advance"
@@ -495,31 +495,31 @@
             "jsparser_sut.parser.x\u01c1PyJsParser\u01c1scanPunctuator"
         ],
         "jsparser_sut.parser.x\u01c1PyJsParser\u01c1match": [
-            "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseParams",
-            "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseLeftHandSideExpressionAllowCall",
-            "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseAssignmentExpression",
-            "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parsePostfixExpression",
             "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parsePrimaryExpression",
+            "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseLeftHandSideExpressionAllowCall",
             "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseStatementList",
-            "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parsePatternWithDefault",
-            "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseFunctionSourceElements",
+            "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parsePostfixExpression",
             "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseExpression",
-            "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseForStatement",
-            "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseArguments",
-            "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseVariableDeclarationList",
-            "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseVariableDeclaration",
-            "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parsePattern",
-            "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseConditionalExpression",
+            "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseParams",
             "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseFunctionDeclaration",
-            "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseParam"
+            "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseFunctionSourceElements",
+            "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseForStatement",
+            "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseAssignmentExpression",
+            "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parsePatternWithDefault",
+            "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseParam",
+            "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseArguments",
+            "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseConditionalExpression",
+            "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parsePattern",
+            "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseVariableDeclarationList",
+            "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseVariableDeclaration"
         ],
         "jsparser_sut.parser.x\u01c1PyJsParser\u01c1scanNumericLiteral": [
             "jsparser_sut.parser.x\u01c1PyJsParser\u01c1advance"
         ],
         "jsparser_sut.parser.x\u01c1PyJsParser\u01c1isolateCoverGrammar": [
+            "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseVariableDeclaration",
             "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseBinaryExpression",
             "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseForStatement",
-            "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseVariableDeclaration",
             "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseExpression"
         ],
         "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseAssignmentExpression": [
@@ -531,8 +531,8 @@
         "jsparser_sut.parser.x\u01c1PyJsParser\u01c1inheritCoverGrammar": [
             "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseBinaryExpression",
             "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseLeftHandSideExpressionAllowCall",
-            "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parsePostfixExpression",
-            "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseConditionalExpression"
+            "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseConditionalExpression",
+            "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parsePostfixExpression"
         ],
         "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseBinaryExpression": [
             "jsparser_sut.parser.x\u01c1PyJsParser\u01c1inheritCoverGrammar"
@@ -548,9 +548,9 @@
             "jsparser_sut.parser.x\u01c1PyJsParser\u01c1inheritCoverGrammar"
         ],
         "jsparser_sut.parser.x\u01c1PyJsParser\u01c1matchKeyword": [
-            "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseForStatement",
             "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseIfStatement",
-            "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseLeftHandSideExpressionAllowCall"
+            "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseLeftHandSideExpressionAllowCall",
+            "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseForStatement"
         ],
         "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parsePrimaryExpression": [
             "jsparser_sut.parser.x\u01c1PyJsParser\u01c1inheritCoverGrammar"
@@ -562,9 +562,9 @@
             "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseAssignmentExpression"
         ],
         "jsparser_sut.parser.x\u01c1PyJsParser\u01c1consumeSemicolon": [
+            "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseVariableStatement",
             "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseReturnStatement",
-            "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseStatement",
-            "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseVariableStatement"
+            "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseStatement"
         ],
         "jsparser_sut.parser.x\u01c1PyJsParser\u01c1at": [
             "jsparser_sut.parser.x\u01c1PyJsParser\u01c1consumeSemicolon"
@@ -573,13 +573,13 @@
             "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseStatement"
         ],
         "jsparser_sut.parser.x\u01c1PyJsParser\u01c1expect": [
+            "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseFunctionSourceElements",
             "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseParams",
-            "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseIfStatement",
-            "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseEmptyStatement",
             "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseForStatement",
+            "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseIfStatement",
             "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseArguments",
-            "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseBlock",
-            "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseFunctionSourceElements"
+            "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseEmptyStatement",
+            "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseBlock"
         ],
         "jsparser_sut.parser.x\u01c1PyJsParser\u01c1skipSingleLineComment": [
             "jsparser_sut.parser.x\u01c1PyJsParser\u01c1skipComment"
@@ -606,8 +606,8 @@
             "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseStatement"
         ],
         "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseExpression": [
-            "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseForStatement",
             "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseIfStatement",
+            "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseForStatement",
             "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseReturnStatement",
             "jsparser_sut.parser.x\u01c1PyJsParser\u01c1parseStatement"
         ],
@@ -644,36 +644,43 @@
         "mutant_generation": "0651959c5b09"
     },
     "watched_file_hashes": {
-        "pyproject.toml": "cc045a1447e9",
+        "pyproject.toml": "3274d6b8f8db",
         "uv.lock": "135e57caf73e",
-        "Description of task.txt": "15194d7882bb",
-        "Questions_and_answers.txt": "1f8a38a12511",
-        "SUT.txt": "60e5f9aa174e",
-        "deprecated/old_mutantsfolder/mutmut-stats.json": "4eea2bb6680b",
-        "deprecated/old_mutantsfolder/pyproject.toml": "4fadd30c2a84",
-        "deprecated/old_mutantsfolder/toml_sut/__init__.py.meta": "adcb9792181b",
+        "Description of task.txt": "5a42d89869f0",
+        "Questions_and_answers.txt": "168a4f7cf9d5",
+        "SUT.txt": "a8e8ac45692c",
+        "deprecated/old_mutantsfolder/mutmut-stats.json": "9487095e825e",
+        "deprecated/old_mutantsfolder/pyproject.toml": "06fb2c8dfbc6",
+        "deprecated/old_mutantsfolder/toml_sut/__init__.py.meta": "8337af0c4106",
         "deprecated/old_mutantsfolder/toml_sut/__init__.py.spans": "50434fb64e05",
-        "deprecated/old_mutantsfolder/toml_sut/_parser.py.meta": "d75a8f4a8226",
+        "deprecated/old_mutantsfolder/toml_sut/_parser.py.meta": "3f4a744536de",
         "deprecated/old_mutantsfolder/toml_sut/_parser.py.spans": "b4aaa8014e78",
-        "deprecated/old_mutantsfolder/toml_sut/_re.py.meta": "4474b45abf9b",
+        "deprecated/old_mutantsfolder/toml_sut/_re.py.meta": "ba817cb75980",
         "deprecated/old_mutantsfolder/toml_sut/_re.py.spans": "0b9722ea4415",
-        "deprecated/old_mutantsfolder/toml_sut/_types.py.meta": "adcb9792181b",
+        "deprecated/old_mutantsfolder/toml_sut/_types.py.meta": "8337af0c4106",
         "deprecated/old_mutantsfolder/toml_sut/_types.py.spans": "50434fb64e05",
-        "deprecated/old_mutantsfolder/toml_sut/mypy.ini": "7db333dc82b5",
-        "deprecated/old_mutantsfolder/tomllib/__init__.py.meta": "adcb9792181b",
+        "deprecated/old_mutantsfolder/toml_sut/mypy.ini": "a56b56a5cddd",
+        "deprecated/old_mutantsfolder/tomllib/__init__.py.meta": "8337af0c4106",
         "deprecated/old_mutantsfolder/tomllib/__init__.py.spans": "50434fb64e05",
-        "deprecated/old_mutantsfolder/tomllib/_parser.py.meta": "bca0b690e371",
+        "deprecated/old_mutantsfolder/tomllib/_parser.py.meta": "3fd51849219a",
         "deprecated/old_mutantsfolder/tomllib/_parser.py.spans": "b4aaa8014e78",
-        "deprecated/old_mutantsfolder/tomllib/_re.py.meta": "a9643059bfcc",
+        "deprecated/old_mutantsfolder/tomllib/_re.py.meta": "3079c3b62101",
         "deprecated/old_mutantsfolder/tomllib/_re.py.spans": "0b9722ea4415",
-        "deprecated/old_mutantsfolder/tomllib/_types.py.meta": "adcb9792181b",
+        "deprecated/old_mutantsfolder/tomllib/_types.py.meta": "8337af0c4106",
         "deprecated/old_mutantsfolder/tomllib/_types.py.spans": "50434fb64e05",
-        "deprecated/old_mutantsfolder/tomllib/mypy.ini": "7db333dc82b5",
-        "deprecated/old_mutantsfolder/uv.lock": "d1cafc5e221d",
-        "deprecated/toml_sut/mypy.ini": "7db333dc82b5"
+        "deprecated/old_mutantsfolder/tomllib/mypy.ini": "a56b56a5cddd",
+        "deprecated/old_mutantsfolder/uv.lock": "3c0595782078",
+        "deprecated/toml_sut/mypy.ini": "a56b56a5cddd",
+        "plots/avg_seed_coverage_10_100_over_20_runs.png": "e7b8841bf2ed",
+        "plots/avg_seed_coverage_10_60_over_20_runs.png": "786cc2f7e0ea",
+        "plots/avg_seed_coverage_20_100_over_20_runs.png": "3816fb3538ba",
+        "plots/avg_seed_coverage_2_5_over_20_runs.png": "9e83c270e6bb",
+        "plots/avg_seed_coverage_5_40_over_20_runs.png": "c545da5d6344",
+        "plots/avg_seed_coverage_of_10_with_5_40_over_20_runs.png": "6f42dca71f57",
+        "plots/avg_seed_coverage_of_25_with_5_40_over_20_runs.png": "966d103052b1"
     },
-    "git_commit": "4ea46413067fbf60a30c9d82e4007ab1e4f203bd",
+    "git_commit": "3a22f884cd07a05d1fb88e3d5b90d5e332618fc8",
     "test_file_hashes": {
-        "tests/test_jsparser.py": "ee7fe616b003"
+        "tests/test_jsparser.py": "067ccd0d61d6"
     }
 }
