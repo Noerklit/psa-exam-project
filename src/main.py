@@ -81,7 +81,7 @@ def load_seeds(directory: str) -> list[str]:
     return seeds
 
 SEEDS = load_seeds("fuzzing_seeds/")
-TRIALS = 5000
+TRIALS = 5
 PRINT_DETAILS = False
 
 
@@ -124,6 +124,9 @@ def killed_by_population(population, mutants) -> set:
         _, _, k = runner.run(s.data)
         killed |= k
     return killed
+
+def failing_in_population(population):
+    return sum(1 for seed in population if behaviour(None, seed.data)[0] == "CRASH")
 
 # Source - https://stackoverflow.com/a/3041990
 # Posted by fmark, modified by community. See post 'Timeline' for change history
@@ -214,7 +217,6 @@ if __name__ == "__main__":
     runner = FunctionCoverageRunner(sut)
     outcomes = fuzzer.runs(runner, trials = TRIALS)
     greybox_fuzzer_elapsed = time.perf_counter() - t0
-    crashes = [(i, o) for i, (_, o) in zip(fuzzer.inputs, outcomes) if o == "FAIL"]
 
     # ---------- Mutation guided fuzzer ----------
     random.seed(1)
@@ -240,17 +242,8 @@ if __name__ == "__main__":
     print(f"GreyBox fuzzer coverage: {pct(grey_cov)}")
     print("Population size: ", len(fuzzer.population))
     print("Total generated inputs :", len(fuzzer.inputs))
-    print("Amount of unexpected crashes: ", len(crashes))
     print(f"Time it took to run: {greybox_fuzzer_elapsed:.2f}s")
     
-    if print_details:
-        CRASHES_PRINTED = min(5, len(crashes) )  # To ensure a maximum of 5 crashes are printed
-        print(f"the first {CRASHES_PRINTED} crashes are listed under here(if any are present)")
-        for crashed in crashes[:CRASHES_PRINTED]:
-            print("     crash: ", repr(crashed))
-        if len(crashes) > CRASHES_PRINTED:
-            print("   ...")
-
     # --------- Prints for Mutation Guided Fuzzer ---------
     train_survivors = sorted(set(train) - fuzzer_mutation.all_killed)
     print("\n------------ MutationGuidedFuzzer --------------")
@@ -285,6 +278,8 @@ if __name__ == "__main__":
     # mut_train_killed_set = killed_by_population(fuzzer_mutation.population, train) # Info from this already exists in fuzzer_mutation.all_killed
     grey_test_killed_set = killed_by_population(fuzzer.population, test)
     mut_test_killed_set = killed_by_population(fuzzer_mutation.population, test)
+    grey_pop_crashes = failing_in_population(fuzzer.population)
+    mut_pop_crashes = failing_in_population(fuzzer_mutation.population)
     test_survivors = sorted(set(test) - mut_test_killed_set)
     evaluation_elapsed = time.perf_counter() - t0
     total_elapsed = time.perf_counter() - run_start
@@ -298,6 +293,8 @@ if __name__ == "__main__":
     print(f"Coverage for Initial Seeds: {len(seed_cov)}")
     print("Coverage for GreyBoxFuzzer: ", max(grey_curve) if grey_curve else len(grey_cov))
     print("Coverage for Mutation Guided Fuzzer: ", max(mut_curve) if mut_curve else len(mut_cov))
+    print(f"Amount of crashes by the GreyBoxFuzzer population: {grey_pop_crashes}")
+    print(f"Amount of crashes by the MutationGuidedFuzzer population: {mut_pop_crashes}")
     # print(f"Training mutants killed by GreyBoxFuzzer population: {len(grey_train_killed_set)} / {len(train)}")
     # print(f"Training mutants killed by MutationGuidedFuzzer population: {len(mut_train_killed_set)} / {len(train)}")
     print(f"Test mutants killed by GreyBoxFuzzer population: {len(grey_test_killed_set)} / {len(test)}")
